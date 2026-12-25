@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local review progress (runtime data, do not commit)
+review/data/progress.json
+review/data/progress.json.tmp

@@ -4,6 +4,20 @@ const COOKIE_PREFIX = "oty_official_";
 const COOKIE_CHUNK = 3000;
 const COOKIE_MAX_CHUNKS = 40;
 let cookieInfo = {ok:false, chunks:0, bytes:0, tooBig:false};
+let serverInfo = {available:null, state:"checking", savedAt:0, error:""};
+let serverTimer = null;
+
+function normalizeStore(obj){
+  const s = (obj && typeof obj === "object") ? obj : {};
+  s.v = s.v || {};
+  s.plan = s.plan || {};
+  s.cloze = s.cloze || {};
+  s.c2e = s.c2e || {};
+  s.e2c = s.e2c || {};
+  s.writing = s.writing || {};
+  if (typeof s.essay !== "string") s.essay = "";
+  return s;
+}
 
 function decodeCookieState(){
   try {
@@ -35,13 +49,7 @@ const cookieStore = decodeCookieState();
 if (cookieStore && typeof cookieStore === "object" && (!store._savedAt || (cookieStore._savedAt || 0) > (store._savedAt || 0))) {
   store = cookieStore;
 }
-store.v = store.v || {};
-store.plan = store.plan || {};
-store.cloze = store.cloze || {};
-store.c2e = store.c2e || {};
-store.e2c = store.e2c || {};
-store.writing = store.writing || {};
-if (typeof store.essay !== "string") store.essay = "";
+store = normalizeStore(store);
 
 let cookieTimer = null;
 function updateCookieStatus(){
@@ -60,6 +68,103 @@ function updateCookieStatus(){
     el.className = "note";
     el.textContent = "⚠️ 当前环境不允许写入 Cookie（或 Cookie 被浏览器拦截），作答已仅保存在本机 localStorage。";
   }
+}
+function fmtTime(ts){
+  if (!ts) return "—";
+  try { return new Date(ts).toLocaleTimeString("zh-CN", {hour12:false}); } catch(e) { return "—"; }
+}
+function updateServerStatus(){
+  const el = document.getElementById("serverStatus");
+  if (!el) return;
+  if (serverInfo.state === "checking") {
+    el.className = "note blue";
+    el.textContent = "⏳ 正在检测本地服务器 JSON 同步...";
+  } else if (serverInfo.state === "ok") {
+    el.className = "note green";
+    el.innerHTML = `✅ 已同步到服务器 JSON：<code>review/data/progress.json</code> · 最后保存 <b>${fmtTime(serverInfo.savedAt)}</b>；换浏览器打开同一地址会自动恢复。`;
+  } else if (serverInfo.state === "pending") {
+    el.className = "note blue";
+    el.textContent = "⏳ 正在保存到服务器 JSON...";
+  } else if (serverInfo.state === "offline") {
+    el.className = "note";
+    el.innerHTML = "⚠️ 未连接本地服务器（请用 <code>python review/server.py</code> 启动，并通过 <code>http://127.0.0.1:8765/review/index.html</code> 打开）。当前作答只保存在这个浏览器里，无法跨浏览器恢复。";
+  } else {
+    el.className = "note";
+    el.textContent = "⚠️ 服务器 JSON 保存失败：" + (serverInfo.error || "未知错误") + "；作答仍保存在当前浏览器。";
+  }
+}
+async function syncFromServer(){
+  serverInfo.state = "checking"; updateServerStatus();
+  try {
+    const res = await fetch("/api/progress", {cache:"no-store"});
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("返回格式不对");
+    serverInfo.available = true;
+    const remoteAt = Number(data._savedAt) || 0;
+    if (remoteAt > (Number(store._savedAt) || 0)) {
+      store = normalizeStore(data);
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
+      saveCookiesNow();
+      renderAll();
+    }
+    serverInfo.state = "ok";
+    serverInfo.savedAt = remoteAt || serverInfo.savedAt;
+    serverInfo.error = "";
+  } catch(e) {
+    serverInfo.available = false;
+    serverInfo.state = "offline";
+    serverInfo.error = String((e && e.message) || e);
+  }
+  updateServerStatus();
+}
+async function pushToServer(keepalive){
+  if (serverInfo.available === false) return;
+  serverInfo.state = "pending"; updateServerStatus();
+  try {
+    const res = await fetch("/api/progress", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(store),
+      cache: "no-store",
+      keepalive: !!keepalive
+    });
+    const payload = await res.json().catch(()=>null);
+    if (res.status === 409 && payload && payload.progress) {
+      const remote = payload.progress;
+      if ((Number(remote._savedAt) || 0) > (Number(store._savedAt) || 0)) {
+        store = normalizeStore(remote);
+        try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
+        saveCookiesNow();
+        renderAll();
+      }
+      serverInfo.available = true;
+      serverInfo.state = "ok";
+      serverInfo.savedAt = Number(remote._savedAt) || 0;
+      serverInfo.error = "";
+    } else if (!res.ok) {
+      throw new Error((payload && payload.error) || ("HTTP " + res.status));
+    } else {
+      serverInfo.available = true;
+      serverInfo.state = "ok";
+      serverInfo.savedAt = Number(payload && payload.savedAt) || Number(store._savedAt) || Date.now();
+      serverInfo.error = "";
+    }
+  } catch(e) {
+    serverInfo.state = "error";
+    serverInfo.error = String((e && e.message) || e);
+  }
+  updateServerStatus();
+}
+function scheduleServerSync(){
+  if (serverInfo.available === false) return;
+  if (serverTimer) clearTimeout(serverTimer);
+  serverTimer = setTimeout(()=>{ serverTimer = null; pushToServer(false); }, 400);
+}
+function flushServerSync(keepalive){
+  if (serverInfo.available === false) return;
+  if (serverTimer) { clearTimeout(serverTimer); serverTimer = null; }
+  pushToServer(!!keepalive);
 }
 function saveCookiesNow(){
   try {
@@ -98,6 +203,7 @@ function save(){
   store._savedAt = Date.now();
   try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
   scheduleCookieSave();
+  scheduleServerSync();
 }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function norm(s){ return String(s).toLowerCase().replace(/[’]/g,"'").replace(/[.,!?;:，。！？；：]/g,"").replace(/\s+/g," ").trim(); }
@@ -406,7 +512,7 @@ document.querySelectorAll("[data-clear-unit]").forEach(btn=>{
     const unit = btn.dataset.clearUnit;
     if (!confirm(`确定清除 ${unit} 的词汇题、选词填空、汉译英、英译汉和作文草稿？\n（不影响其他单元和 4 天计划）`)) return;
     deleteByUnit(unit);
-    save(); flushCookieSave(); renderAll();
+    save(); flushCookieSave(); flushServerSync(false); renderAll();
   };
 });
 document.querySelectorAll("[data-clear-mod]").forEach(btn=>{
@@ -424,13 +530,16 @@ document.querySelectorAll("[data-clear-mod]").forEach(btn=>{
     else if (mod === "essay") { store.writing = {}; delete store.essay; }
     else if (mod === "plan") store.plan = {};
     else if (mod === "all") { store = {_savedAt: Date.now(), v:{}, plan:{}, cloze:{}, c2e:{}, e2c:{}, writing:{}}; }
-    save(); flushCookieSave(); renderAll();
+    save(); flushCookieSave(); flushServerSync(false); renderAll();
   };
 });
 
 /* ========== 启动 ========== */
 renderAll();
 saveCookiesNow();
-window.addEventListener("pagehide", flushCookieSave);
-window.addEventListener("beforeunload", flushCookieSave);
-document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState === "hidden") flushCookieSave(); });
+updateServerStatus();
+syncFromServer();
+window.addEventListener("pagehide", ()=>{ flushCookieSave(); flushServerSync(true); });
+document.addEventListener("visibilitychange", ()=>{
+  if (document.visibilityState === "hidden") { flushCookieSave(); flushServerSync(true); }
+});

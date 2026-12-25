@@ -135,9 +135,10 @@
 
     <div class="card" id="recordMgr">
       <h2>🗂️ 作答记录：Cookie 同步 + 快速清除指定区域</h2>
-      <p class="sub">作答会自动保存在本机 localStorage，并同步写入 Cookie（自动分块）；换页面或重开后可恢复。下面每个按钮只清除你指定的范围，不影响其他内容。</p>
-      <div class="note green" id="cookieStatus" style="margin-bottom:12px">Cookie 同步状态检测中...</div>
-      <div class="note blue" style="margin-bottom:12px">如果上方提示被浏览器拦截：在项目目录运行 <code>python -m http.server 8765</code>，再打开 <code>http://127.0.0.1:8765/review/index.html</code>，Cookie 和本地存储就能正常保存（用 <code>Ctrl+C</code> 可关闭服务）。</div>
+      <p class="sub">作答会同时保存到：<b>本地服务器 JSON</b>（<code>review/data/progress.json</code>，换浏览器也能恢复）、本机 localStorage、以及 Cookie（自动分块）。下面每个按钮只清除你指定的范围，不影响其他内容。</p>
+      <div class="note green" id="serverStatus" style="margin-bottom:8px">服务器 JSON 同步状态检测中...</div>
+      <div class="note green" id="cookieStatus" style="margin-bottom:8px">Cookie / 本地存储状态检测中...</div>
+      <div class="note blue" style="margin-bottom:12px">请通过本地服务器打开本页：在项目目录运行 <code>python review/server.py</code>，再打开 <code>http://127.0.0.1:8765/review/index.html</code>。这样进度会写入 <code>review/data/progress.json</code>，在另一个浏览器打开同一地址会自动恢复；用 <code>Ctrl+C</code> 可关闭服务。若通过 artifact 或 file:// 打开，则无法写入服务器。</div>
 
       <h3 style="margin-top:8px">按单元清除（词汇 + 选词填空 + 翻译 + 写作，不含 4 天计划）</h3>
       <div class="row" style="margin-bottom:12px">
