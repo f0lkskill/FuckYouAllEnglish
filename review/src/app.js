@@ -1,14 +1,104 @@
 /* ========== 状态与工具 ========== */
 const KEY = "oty-official-v1";
+const COOKIE_PREFIX = "oty_official_";
+const COOKIE_CHUNK = 3000;
+const COOKIE_MAX_CHUNKS = 40;
+let cookieInfo = {ok:false, chunks:0, bytes:0, tooBig:false};
+
+function decodeCookieState(){
+  try {
+    const parts = {};
+    document.cookie.split("; ").forEach(s=>{
+      const i = s.indexOf("=");
+      if (i > 0) parts[s.slice(0, i)] = s.slice(i + 1);
+    });
+    const n = parseInt(parts[COOKIE_PREFIX + "n"] || "0", 10);
+    if (!n) return null;
+    let enc = "";
+    for (let i = 0; i < n; i++) {
+      const c = parts[COOKIE_PREFIX + i];
+      if (!c) return null;
+      enc += c;
+    }
+    return JSON.parse(decodeURIComponent(enc));
+  } catch(e) { return null; }
+}
+
+let storageBlocked = false;
 let store = {};
-try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { store = {}; }
+try {
+  localStorage.setItem("__oty_test", "1");
+  localStorage.removeItem("__oty_test");
+  store = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+} catch(e) { storageBlocked = true; store = {}; }
+const cookieStore = decodeCookieState();
+if (cookieStore && typeof cookieStore === "object" && (!store._savedAt || (cookieStore._savedAt || 0) > (store._savedAt || 0))) {
+  store = cookieStore;
+}
 store.v = store.v || {};
 store.plan = store.plan || {};
 store.cloze = store.cloze || {};
 store.c2e = store.c2e || {};
 store.e2c = store.e2c || {};
+store.writing = store.writing || {};
 if (typeof store.essay !== "string") store.essay = "";
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+
+let cookieTimer = null;
+function updateCookieStatus(){
+  const el = document.getElementById("cookieStatus");
+  if (!el) return;
+  if (cookieInfo.ok) {
+    el.className = "note green";
+    el.innerHTML = `✅ 作答记录已同步到 Cookie：共 <b>${cookieInfo.chunks}</b> 块，约 <b>${(cookieInfo.bytes / 1024).toFixed(1)} KB</b>；同时保留本机 localStorage 备份。`;
+  } else if (cookieInfo.tooBig) {
+    el.className = "note";
+    el.innerHTML = `⚠️ 作答文字较多（约 ${(cookieInfo.bytes / 1024).toFixed(1)} KB），超过 Cookie 分块上限，本次未写入 Cookie；<b>仍已保存在本机 localStorage</b>。可清理部分译文/草稿后再试。`;
+  } else if (storageBlocked) {
+    el.className = "note";
+    el.innerHTML = "⚠️ 当前内嵌预览环境禁止 Cookie 和 localStorage，作答<b>只在本次页面打开期间有效</b>，刷新或重开会丢失。请改用本地 HTTP 地址打开（见下方说明），记录才能持久保存。";
+  } else {
+    el.className = "note";
+    el.textContent = "⚠️ 当前环境不允许写入 Cookie（或 Cookie 被浏览器拦截），作答已仅保存在本机 localStorage。";
+  }
+}
+function saveCookiesNow(){
+  try {
+    const enc = encodeURIComponent(JSON.stringify(store));
+    const chunks = [];
+    for (let i = 0; i < enc.length; i += COOKIE_CHUNK) chunks.push(enc.slice(i, i + COOKIE_CHUNK));
+    if (chunks.length > COOKIE_MAX_CHUNKS) {
+      cookieInfo = {ok:false, chunks:0, bytes:enc.length, tooBig:true};
+      updateCookieStatus();
+      return;
+    }
+    const m = document.cookie.match(new RegExp("(?:^|; )" + COOKIE_PREFIX + "n=(\\d+)"));
+    const prev = m ? parseInt(m[1], 10) : 0;
+    const attrs = "; path=/; max-age=31536000; SameSite=Lax";
+    for (let i = 0; i < chunks.length; i++) document.cookie = COOKIE_PREFIX + i + "=" + chunks[i] + attrs;
+    document.cookie = COOKIE_PREFIX + "n=" + chunks.length + attrs;
+    for (let i = chunks.length; i < prev; i++) document.cookie = COOKIE_PREFIX + i + "=; path=/; max-age=0; SameSite=Lax";
+    // 读回校验：有些预览环境（如 file:// / 自定义协议 / 被沙箱的 iframe）设置 document.cookie 不报错但实际不保存
+    const readBack = document.cookie.match(new RegExp("(?:^|; )" + COOKIE_PREFIX + "n=(\\d+)"));
+    const savedOk = !!(readBack && parseInt(readBack[1], 10) === chunks.length);
+    cookieInfo = {ok:savedOk, chunks:savedOk ? chunks.length : 0, bytes:enc.length, tooBig:false};
+  } catch(e) {
+    cookieInfo = {ok:false, chunks:0, bytes:0, tooBig:false};
+  }
+  updateCookieStatus();
+}
+function scheduleCookieSave(){
+  if (cookieTimer) clearTimeout(cookieTimer);
+  cookieTimer = setTimeout(()=>{ cookieTimer = null; saveCookiesNow(); }, 250);
+}
+function flushCookieSave(){
+  if (cookieTimer) { clearTimeout(cookieTimer); cookieTimer = null; }
+  saveCookiesNow();
+}
+function save(){
+  store._savedAt = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
+  scheduleCookieSave();
+}
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function norm(s){ return String(s).toLowerCase().replace(/[’]/g,"'").replace(/[.,!?;:，。！？；：]/g,"").replace(/\s+/g," ").trim(); }
 function countWords(t){ return (String(t).trim().match(/[A-Za-z0-9'’\-]+/g) || []).length; }
@@ -59,9 +149,14 @@ function renderVocab(){
   vIndex = 0;
   VOCAB.forEach((g,gi)=>{
     const card = document.createElement("div"); card.className = "card";
-    let head = `<div class="unit-head"><span class="tag">${esc(g.unit)}</span><span class="tag gray">${esc(g.src)}</span><span class="tag amber">${g.items.length} 题</span></div>`;
+    let head = `<div class="unit-head"><span class="tag">${esc(g.unit)}</span><span class="tag gray">${esc(g.src)}</span><span class="tag amber">${g.items.length} 题</span><button class="btn sm ghost clear-group" type="button" style="margin-left:auto">清除本组</button></div>`;
     if (g.bank) head += `<div class="bank">${g.bank.map(w=>`<span>${esc(w)}</span>`).join("")}</div>`;
     card.innerHTML = head;
+    card.querySelector(".clear-group").onclick = ()=>{
+      if (!confirm(`确定清除「${g.unit} · ${g.src}」这 ${g.items.length} 题的作答记录？`)) return;
+      g.items.forEach((_,ii)=>delete store.v[gi + "-" + ii]);
+      save(); renderVocab(); updateOverall();
+    };
     g.items.forEach((it,ii)=>{
       vIndex++;
       const qid = gi + "-" + ii;
@@ -130,7 +225,7 @@ function renderCloze(){
   CLOZE.forEach(p=>{
     const state = store.cloze[p.id] || {sel:{}, graded:false};
     const card = document.createElement("div"); card.className = "card";
-    card.innerHTML = `<div class="unit-head"><span class="tag">${esc(p.unit)}</span><span class="tag gray">${esc(p.title)}</span></div><div class="wordbank bank"></div><div class="passage" style="margin-top:10px"></div><div class="row" style="margin-top:12px"><button class="btn primary" type="button">提交批改</button><button class="btn sm ghost" type="button">重做</button><span class="score"></span></div><div class="ref" style="margin-top:10px"></div>`;
+    card.innerHTML = `<div class="unit-head"><span class="tag">${esc(p.unit)}</span><span class="tag gray">${esc(p.title)}</span><button class="btn sm ghost clear-cloze" type="button" style="margin-left:auto">清除本篇</button></div><div class="wordbank bank"></div><div class="passage" style="margin-top:10px"></div><div class="row" style="margin-top:12px"><button class="btn primary" type="button">提交批改</button><button class="btn sm ghost" type="button">重做</button><span class="score"></span></div><div class="ref" style="margin-top:10px"></div>`;
     const bank = card.querySelector(".wordbank");
     const used = Object.values(state.sel).filter(Boolean);
     p.bank.forEach(w=>{
@@ -180,6 +275,10 @@ function renderCloze(){
       state.graded = true; store.cloze[p.id] = state; save(); renderCloze(); updateOverall();
     };
     resetBtn.onclick = ()=>{ delete store.cloze[p.id]; save(); renderCloze(); updateOverall(); };
+    card.querySelector(".clear-cloze").onclick = ()=>{
+      if (!confirm(`确定清除「${p.unit} · ${p.title}」的选词填空作答记录？`)) return;
+      delete store.cloze[p.id]; save(); renderCloze(); updateOverall();
+    };
     box.appendChild(card);
   });
 }
@@ -245,12 +344,27 @@ function updateE2cCount(){
 document.getElementById("resetE2c").onclick = ()=>{ if(confirm("清空英译汉的译文和掌握标记？")){ store.e2c = {}; save(); renderE2C(); updateOverall(); } };
 
 /* ========== 写作 ========== */
+function writingWc(text){
+  const n = countWords(text);
+  return {n, text: n + " words" + (n === 0 ? "（目标 120–180 词）" : n < 120 ? `（还差 ${120-n} 词到 120）` : n > 180 ? `（超出 ${n-180} 词，建议精简）` : "（✅ 在 120–180 词范围内）"), cls: "wc" + (n >= 120 && n <= 180 ? " ok" : n > 180 ? " over" : "")};
+}
 function renderWriting(){
   const box = document.getElementById("writingList"); box.innerHTML = "";
-  WRITING.forEach(w=>{
+  WRITING.forEach((w,i)=>{
+    const wid = "w" + i;
     const card = document.createElement("div"); card.className = "card";
     const words = countWords(w.sample);
-    card.innerHTML = `<div class="unit-head"><span class="tag">${esc(w.unit)}</span><span class="tag ${w.unit==="Unit 2"||w.unit==="Unit 3"||w.unit==="Unit 4"?"red":"gray"}">${esc(w.priority)}</span></div><h2 style="margin-top:8px">${esc(w.title)}</h2><div class="note blue" style="margin:10px 0">${w.prompt}</div><details><summary>参考范文（原创，非官方，约 ${words} 词）</summary><p style="margin:0 0 8px">${esc(w.sample)}</p><div class="row"><span class="tag gray">开头点题</span><span class="tag gray">主体：观点 + 例子</span><span class="tag gray">结尾回扣</span></div></details>`;
+    card.innerHTML = `<div class="unit-head"><span class="tag">${esc(w.unit)}</span><span class="tag ${w.unit==="Unit 2"||w.unit==="Unit 3"||w.unit==="Unit 4"?"red":"gray"}">${esc(w.priority)}</span></div><h2 style="margin-top:8px">${esc(w.title)}</h2><div class="note blue" style="margin:10px 0">${w.prompt}</div><h3 style="margin-bottom:6px">✍️ 写作区（120–180 词）</h3><textarea class="essay-pad" rows="8" placeholder="在这里写你的作文...（自动保存，并同步写入 Cookie）"></textarea><div class="row" style="justify-content:space-between;margin-top:8px;margin-bottom:10px"><span class="wc writing-wc">0 words</span><button class="btn sm ghost clear-writing" type="button">清除本篇草稿</button></div><details><summary>写完再展开：参考范文（原创，非官方，约 ${words} 词）</summary><p style="margin:0 0 8px">${esc(w.sample)}</p><div class="row"><span class="tag gray">开头点题</span><span class="tag gray">主体：观点 + 例子</span><span class="tag gray">结尾回扣</span></div></details>`;
+    const ta = card.querySelector(".essay-pad");
+    const wcEl = card.querySelector(".writing-wc");
+    ta.value = store.writing[wid] || "";
+    const refreshWc = ()=>{ const r = writingWc(ta.value); wcEl.textContent = r.text; wcEl.className = r.cls + " writing-wc"; };
+    refreshWc();
+    ta.oninput = ()=>{ store.writing[wid] = ta.value; save(); refreshWc(); };
+    card.querySelector(".clear-writing").onclick = ()=>{
+      if (!confirm(`确定清除「${w.unit} · ${w.title}」这篇作文的草稿？`)) return;
+      delete store.writing[wid]; ta.value = ""; save(); refreshWc();
+    };
     box.appendChild(card);
   });
 }
@@ -267,25 +381,56 @@ function updateOverall(){
   document.getElementById("overallTxt").textContent = `总进度 ${done} / ${total}`;
 }
 
-/* ========== 草稿本 ========== */
-const pad = document.getElementById("essayPad");
-pad.value = store.essay || "";
-function updateWc(){
-  const n = countWords(pad.value);
-  const el = document.getElementById("essayWc");
-  el.textContent = n + " words" + (n === 0 ? "（目标 120–180 词）" : n < 120 ? `（还差 ${120-n} 词到 120）` : n > 180 ? `（超出 ${n-180} 词，建议精简）` : "（✅ 在 120–180 词范围内）");
-  el.className = "wc" + (n >= 120 && n <= 180 ? " ok" : n > 180 ? " over" : "");
+/* ========== 快速清除指定区域 ========== */
+function renderAll(){
+  renderPlan();
+  renderVocab();
+  renderCloze();
+  renderTexts();
+  renderC2E();
+  renderE2C();
+  renderWriting();
+  updateOverall();
 }
-pad.oninput = ()=>{ store.essay = pad.value; save(); updateWc(); };
-document.getElementById("clearEssay").onclick = ()=>{ if(confirm("清空写作草稿？")){ pad.value = ""; store.essay = ""; save(); updateWc(); } };
+function deleteByUnit(unit){
+  VOCAB.forEach((g,gi)=>{
+    if (g.unit === unit) g.items.forEach((_,ii)=>delete store.v[gi + "-" + ii]);
+  });
+  CLOZE.forEach(p=>{ if (p.unit === unit) delete store.cloze[p.id]; });
+  C2E.forEach((it,i)=>{ if (it.unit === unit) delete store.c2e["c" + i]; });
+  E2C.forEach((it,i)=>{ if (it.unit === unit) delete store.e2c["e" + i]; });
+  WRITING.forEach((w,i)=>{ if (w.unit === unit) delete store.writing["w" + i]; });
+}
+document.querySelectorAll("[data-clear-unit]").forEach(btn=>{
+  btn.onclick = ()=>{
+    const unit = btn.dataset.clearUnit;
+    if (!confirm(`确定清除 ${unit} 的词汇题、选词填空、汉译英、英译汉和作文草稿？\n（不影响其他单元和 4 天计划）`)) return;
+    deleteByUnit(unit);
+    save(); flushCookieSave(); renderAll();
+  };
+});
+document.querySelectorAll("[data-clear-mod]").forEach(btn=>{
+  btn.onclick = ()=>{
+    const mod = btn.dataset.clearMod;
+    const labels = {
+      vocab:"词汇题全部", cloze:"选词填空全部", c2e:"汉译英全部", e2c:"英译汉全部",
+      essay:"写作草稿全部（5 篇作文）", plan:"4 天计划勾选", all:"全部作答记录（含计划、译文、草稿）"
+    };
+    if (!confirm(`确定清除「${labels[mod] || mod}」？\n清除后不可恢复。`)) return;
+    if (mod === "vocab") store.v = {};
+    else if (mod === "cloze") store.cloze = {};
+    else if (mod === "c2e") store.c2e = {};
+    else if (mod === "e2c") store.e2c = {};
+    else if (mod === "essay") { store.writing = {}; delete store.essay; }
+    else if (mod === "plan") store.plan = {};
+    else if (mod === "all") { store = {_savedAt: Date.now(), v:{}, plan:{}, cloze:{}, c2e:{}, e2c:{}, writing:{}}; }
+    save(); flushCookieSave(); renderAll();
+  };
+});
 
 /* ========== 启动 ========== */
-renderPlan();
-renderVocab();
-renderCloze();
-renderTexts();
-renderC2E();
-renderE2C();
-renderWriting();
-updateWc();
-updateOverall();
+renderAll();
+saveCookiesNow();
+window.addEventListener("pagehide", flushCookieSave);
+window.addEventListener("beforeunload", flushCookieSave);
+document.addEventListener("visibilitychange", ()=>{ if (document.visibilityState === "hidden") flushCookieSave(); });

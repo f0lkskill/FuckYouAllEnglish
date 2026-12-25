@@ -133,6 +133,37 @@
       </ul>
     </div>
 
+    <div class="card" id="recordMgr">
+      <h2>🗂️ 作答记录：Cookie 同步 + 快速清除指定区域</h2>
+      <p class="sub">作答会自动保存在本机 localStorage，并同步写入 Cookie（自动分块）；换页面或重开后可恢复。下面每个按钮只清除你指定的范围，不影响其他内容。</p>
+      <div class="note green" id="cookieStatus" style="margin-bottom:12px">Cookie 同步状态检测中...</div>
+      <div class="note blue" style="margin-bottom:12px">如果上方提示被浏览器拦截：在项目目录运行 <code>python -m http.server 8765</code>，再打开 <code>http://127.0.0.1:8765/review/index.html</code>，Cookie 和本地存储就能正常保存（用 <code>Ctrl+C</code> 可关闭服务）。</div>
+
+      <h3 style="margin-top:8px">按单元清除（词汇 + 选词填空 + 翻译 + 写作，不含 4 天计划）</h3>
+      <div class="row" style="margin-bottom:12px">
+        <button class="btn sm" type="button" data-clear-unit="Unit 1">清除 Unit 1</button>
+        <button class="btn sm" type="button" data-clear-unit="Unit 2">清除 Unit 2</button>
+        <button class="btn sm" type="button" data-clear-unit="Unit 3">清除 Unit 3</button>
+        <button class="btn sm" type="button" data-clear-unit="Unit 4">清除 Unit 4</button>
+        <button class="btn sm" type="button" data-clear-unit="Unit 5">清除 Unit 5</button>
+      </div>
+
+      <h3>按模块清除</h3>
+      <div class="row" style="margin-bottom:12px">
+        <button class="btn sm" type="button" data-clear-mod="vocab">词汇题全部</button>
+        <button class="btn sm" type="button" data-clear-mod="cloze">选词填空全部</button>
+        <button class="btn sm" type="button" data-clear-mod="c2e">汉译英全部</button>
+        <button class="btn sm" type="button" data-clear-mod="e2c">英译汉全部</button>
+        <button class="btn sm" type="button" data-clear-mod="essay">写作草稿全部</button>
+        <button class="btn sm" type="button" data-clear-mod="plan">4 天计划勾选</button>
+      </div>
+
+      <h3>全部清除</h3>
+      <div class="row">
+        <button class="btn sm" type="button" data-clear-mod="all" style="border-color:#fca5a5;color:#b91c1c;background:#fff5f5">清空全部作答记录</button>
+      </div>
+    </div>
+
     <div class="card">
       <h2>考情地图（按经验帖，具体以老师通知为准）</h2>
       <div style="overflow-x:auto">
@@ -218,16 +249,10 @@
   <section class="tab" id="tab-writing">
     <div class="card">
       <h2>Part I · 官方 Intercultural Writing 题目（Unit 1–5）</h2>
-      <p class="sub">考试写作由 Unit 2–4 Text A 课后题改编，要求 120–180 词。每题配参考范文（原创，非官方），先自己列提纲再背好句。</p>
+      <p class="sub">考试写作由 Unit 2–4 Text A 课后题改编，要求 120–180 词。每道题下方都有<b>独立写作区</b>（实时统计词数、自动保存），写完再展开参考范文对照；范文为原创，非官方。</p>
       <div class="note green">通用结构：<b>开头点题 → 主体 2–3 层（观点 + 例子/原因）→ 结尾回扣</b>。跨文化万能态度：keep an open mind / show respect / avoid making assumptions / communication is a two-way street。</div>
     </div>
     <div id="writingList"></div>
-    <div class="card">
-      <h2>✍️ 写作草稿本</h2>
-      <p class="sub">限时 30 分钟写一篇 120–180 词作文，自动统计词数并保存在本机。</p>
-      <textarea id="essayPad" rows="10" placeholder="Start writing here..."></textarea>
-      <div class="row" style="justify-content:space-between;margin-top:8px"><span class="wc" id="essayWc">0 words</span><button class="btn sm ghost" id="clearEssay">清空草稿</button></div>
-    </div>
   </section>
 </div></main>
 <footer>来源：U校园《新未来大学英语 综合教程1》课程页面（题目原文）；参考答案与译文为整理稿，非外研社官方答案。进度仅保存在本机浏览器。</footer>
