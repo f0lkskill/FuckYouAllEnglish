@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTY 期末冲刺台 · 官方原题库（Unit 1–5）</title>
+<style>
+  :root{
+    --bg:#f5f6fb; --card:#fff; --ink:#1e2333; --muted:#6b7280; --line:#e6e8f0;
+    --accent:#4f46e5; --accent-soft:#eef0ff; --green:#15803d; --green-soft:#e9f9ef;
+    --red:#dc2626; --red-soft:#fdecec; --amber:#b45309; --amber-soft:#fff5e0;
+    --radius:16px; --shadow:0 1px 2px rgba(20,25,60,.05), 0 8px 24px rgba(20,25,60,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.7;font-size:15.5px}
+  header{background:linear-gradient(135deg,#312e81,#4f46e5 55%,#6366f1);color:#fff;padding:26px 20px 22px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+  header h1{margin:0;font-size:24px;letter-spacing:.3px}
+  header p{margin:6px 0 0;opacity:.88;font-size:14px}
+  .overall{display:flex;align-items:center;gap:14px;margin-top:16px}
+  .overall .bar{flex:1;height:9px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+  .overall .bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .25s}
+  .overall small{white-space:nowrap;opacity:.92}
+  nav{position:sticky;top:0;z-index:20;background:rgba(245,246,251,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap}
+  nav button:hover{color:var(--ink);background:#fff}
+  nav button.on{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.28)}
+  main{padding:22px 0 70px}
+  section.tab{display:none}
+  section.tab.on{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px}
+  .card h2{margin:0 0 4px;font-size:18px}
+  .card h3{margin:16px 0 8px;font-size:15.5px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#fafbff;color:#4b5563;font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .tag{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .tag.green{background:var(--green-soft);color:var(--green)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.red{background:var(--red-soft);color:var(--red)}
+  .tag.gray{background:#eef0f4;color:#4b5563}
+  .note{background:var(--amber-soft);border:1px solid #fde3b0;color:#7c4a08;border-radius:12px;padding:11px 14px;font-size:13.5px}
+  .note.blue{background:var(--accent-soft);border-color:#d9dcff;color:#3730a3}
+  .note.green{background:var(--green-soft);border-color:#c4efd3;color:#14532d}
+  .note b{font-weight:700}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:7px 13px;border-radius:10px;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:#c7cbe0;background:#fafbff}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#4338ca}
+  .btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+  .btn.ghost{background:transparent}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .score{font-weight:700;color:var(--accent)}
+  .check{display:flex;gap:11px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer}
+  .check:hover{background:#fafbff}
+  .check input{margin-top:5px;width:17px;height:17px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer}
+  .check.done .main{color:var(--muted);text-decoration:line-through}
+  .pbar{height:6px;background:#eef0f6;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+  .pbar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+  .q{padding:13px 0;border-bottom:1px dashed var(--line)}
+  .q:last-child{border-bottom:0}
+  .q .stem{margin:0 0 8px}
+  .q .stem u{text-decoration-color:#818cf8;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+  .bank{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 4px}
+  .bank span{background:#fafbff;border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:13.5px;font-weight:600}
+  .bank span.used{opacity:.35}
+  .ansline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  input.fill{font:inherit;font-size:14.5px;border:1px solid #cfd3e4;border-radius:9px;padding:6px 10px;min-width:190px;background:#fff;color:var(--ink)}
+  input.fill:focus,textarea:focus{outline:2px solid #c7d2fe;border-color:#818cf8}
+  input.fill.ok,select.blank.ok{border-color:#22c55e;background:var(--green-soft);color:var(--green);font-weight:600}
+  input.fill.bad,select.blank.bad{border-color:#ef4444;background:var(--red-soft);color:var(--red)}
+  .fb{font-size:13.5px;font-weight:700}
+  .fb.ok{color:var(--green)} .fb.bad{color:var(--red)}
+  .ref{display:none;margin-top:9px;background:var(--green-soft);border-radius:10px;padding:10px 12px;font-size:14px;color:#14532d}
+  .ref.show{display:block}
+  .ref small{display:block;color:#166534;opacity:.85;margin-top:4px}
+  .passage{background:#fafbff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:15px}
+  .passage p{margin:0 0 10px}
+  .passage p:last-child{margin-bottom:0}
+  .passage .pn{font-weight:700;color:var(--accent);margin-right:6px}
+  select.blank{font:inherit;font-size:14px;border:1px solid #c7cbe0;border-radius:8px;padding:3px 6px;background:#fff;color:var(--ink);max-width:100%}
+  .trans-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fff}
+  .trans-item .src{font-weight:600;margin-bottom:8px}
+  .trans-item .src .meta{font-weight:500;color:var(--muted);font-size:12.5px;display:block;margin-bottom:2px}
+  textarea{width:100%;font:inherit;font-size:14.5px;border:1px solid #cfd3e4;border-radius:10px;padding:9px 12px;resize:vertical;background:#fff;color:var(--ink);line-height:1.6}
+  .selfcheck{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}
+  .selfcheck input{accent-color:var(--green);width:16px;height:16px}
+  details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:#fff}
+  details summary{cursor:pointer;font-weight:700}
+  details[open] summary{margin-bottom:8px}
+  .wc{font-size:13px;color:var(--muted)}
+  .wc.ok{color:var(--green);font-weight:700}
+  .wc.over{color:var(--red);font-weight:700}
+  ul.clean{margin:6px 0 0;padding-left:20px}
+  ul.clean li{margin-bottom:5px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:10px 16px 30px}
+  .unit-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  @media(max-width:560px){.card{padding:16px 14px}header h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>📘 OTY 期末冲刺台 · 官方原题库</h1>
+    <p>新未来大学英语 · 综合教程 1（读写）Unit 1–5 · 题目原文来自你已登录的 U校园课程</p>
+    <div class="overall">
+      <div class="bar"><i id="overallBar"></i></div>
+      <small id="overallTxt">总进度 0 / 0</small>
+    </div>
+  </div>
+</header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main><div class="wrap">
+
+  <!-- 总览 -->
+  <section class="tab on" id="tab-overview">
+    <div class="card" style="border-color:#c4efd3;background:#f6fff9">
+      <h2>✅ 来源说明：这次是官方原题，不是仿真题</h2>
+      <ul class="clean" style="margin-top:8px">
+        <li><b>题目原文：官方。</b>下面的 Unit 1–5 Text A 课文、替换/选词填空、Translation、Intercultural Writing，均来自你登录后的 <b>U校园《新未来大学英语 综合教程1》</b>（2022 年 7 月版）课程页面，逐题抓取。</li>
+        <li><b>答案：参考答案。</b>U校园题目页不直接显示答案，词汇、选词填空和译文由我作答/整理，<b>不是外研社官方答案</b>；其中 Unit 1 选词填空已与公开的 Unit 1 课后答案交叉核对一致。考试请以老师给的标准为准。</li>
+        <li><b>页码对应：</b>经验帖的 P17/P41/P55… 与 U校园目录顺序可能差一两页；本页把 <b>Text A Translation 和 Unit test Translation 全部收录</b>，避免漏题。标注 ★ 的是经验帖点名的重点题（按题号对应）。</li>
+        <li><b>没有收进听力</b>（按你的要求）；Text B 和课外阅读未展开，复习优先级低于 Text A、翻译、写作。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>考情地图（按经验帖，具体以老师通知为准）</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>题型</th><th>约分值</th><th>形式</th><th>本页对应板块</th></tr></thead>
+        <tbody>
+          <tr><td><b>Part I 写作</b></td><td>20</td><td>120–180 词，Text A 课后 Intercultural Writing 改编</td><td>「写作」：Unit 2–4 题目 + 参考范文（另收 U1/U5）</td></tr>
+          <tr><td><b>Part II 语言基础</b></td><td>20</td><td>替换划线词 / 用所给词正确形式填空</td><td>「词汇题」：U1–U5 官方原题全收</td></tr>
+          <tr><td><b>Part III 选词填空 + 匹配</b></td><td>40</td><td>选词填空 7 空（词库 10 词）；课外段落匹配 10 句</td><td>「选词填空」：U1–U5 五篇官方原题</td></tr>
+          <tr><td><b>Part IV 仔细阅读</b></td><td>20</td><td>1 篇课内 Text A + 1 篇课外</td><td>「Text A」：五篇官方课文原文</td></tr>
+          <tr><td><b>Part V 英译汉</b></td><td>10</td><td>Text A 指定段落</td><td>「翻译」Section B：10 个指定段落 + 参考译文</td></tr>
+          <tr><td><b>Part VI 汉译英</b></td><td>10</td><td>课后 Translation 原题</td><td>「翻译」Section A：Text A / Unit test 全部汉译英</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="note" style="margin-top:12px">⚠️ 经验帖各项相加约 120 分，可能含听力或分值有出入；<b>优先背「4 天计划」里标出的高频项</b>，不要平均用力。</div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><h3 style="margin-top:0">🥇 第一优先：汉译英</h3><p style="margin:0">课后 Translation 原题最可能原样考。先背 ★ 题，再背各单元 Text A 的 4–5 句；Unit test 的汉译英作为补充。</p></div>
+      <div class="card"><h3 style="margin-top:0">🥈 第二优先：词汇 + 选词</h3><p style="margin:0">替换划线词 / 正确形式填空共 55 题，选词填空 5 篇。把题干和答案一起记，注意词形变化。</p></div>
+      <div class="card"><h3 style="margin-top:0">🥉 第三优先：Text A + 写作</h3><p style="margin:0">五篇 Text A 读熟，10 个指定段落会口头翻译；Unit 2–4 写作题各背一个框架 + 一篇范文。</p></div>
+    </div>
+  </section>
+
+  <!-- 计划 -->
+  <section class="tab" id="tab-plan">
+    <div class="card">
+      <h2>4 天冲刺计划（只围绕官方原题）</h2>
+      <p class="sub">只剩 4 天：Day 1 词汇 + 选词 → Day 2 汉译英 + 英译汉 → Day 3 Text A + 写作 → Day 4 闭卷重做 + 错题。勾选自动保存在本机。</p>
+      <div class="row" style="justify-content:space-between"><span class="wc" id="planCount"></span><button class="btn sm ghost" id="resetPlan">重置计划</button></div>
+      <div class="pbar" style="margin-top:8px"><i id="planBar"></i></div>
+    </div>
+    <div class="grid g2" id="planList"></div>
+  </section>
+
+  <!-- 词汇题 -->
+  <section class="tab" id="tab-vocab">
+    <div class="card">
+      <h2>Part II · 官方词汇原题（Unit 1–5，共 55 题）</h2>
+      <p class="sub">包含「替换划线词」「用所给词的正确形式填空」「改写句子」。输入答案后点「检查」，或直接点「显示答案」背。词形、时态、冠词都要写对。</p>
+      <div class="row" style="justify-content:space-between"><span class="score" id="vocabScore">已掌握 0 / 0</span><button class="btn sm ghost" id="resetVocab">清空本页作答</button></div>
+    </div>
+    <div id="vocabList"></div>
+  </section>
+
+  <!-- 选词填空 -->
+  <section class="tab" id="tab-cloze">
+    <div class="card">
+      <h2>Part III A · 官方选词填空（Unit 1–5，五篇）</h2>
+      <p class="sub">每篇词库 10 词、正文 7 空，每词最多用一次；需要时要把词变成正确形式（如 universal → universally）。选完点「提交批改」看答案与解析。</p>
+    </div>
+    <div id="clozeList"></div>
+  </section>
+
+  <!-- Text A -->
+  <section class="tab" id="tab-textA">
+    <div class="card">
+      <h2>Part IV · 五篇 Text A 官方原文</h2>
+      <p class="sub">点开每篇读：先抓主旨和段落大意，再回看「翻译」里的 10 个指定段落。考试阅读题通常从课文细节、主旨、词义、推断出题。</p>
+    </div>
+    <div id="textList"></div>
+  </section>
+
+  <!-- 翻译 -->
+  <section class="tab" id="tab-trans">
+    <div class="card">
+      <h2>Part VI · 官方汉译英原题（含 Unit test 补充）</h2>
+      <p class="sub">★ 是经验帖点名题。先自己写，再点「显示参考译文」对照；参考译文非官方，意思对、关键词用上即可。</p>
+      <div class="row" style="justify-content:space-between"><span class="wc" id="c2eCount"></span><button class="btn sm ghost" id="resetC2e">清空本页</button></div>
+    </div>
+    <div id="c2eList"></div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Part V · 英译汉：10 个指定段落</h2>
+      <p class="sub">按经验帖：U1 Para.4；U2 Para.2、Para.6；U3 Para.1、Para.4、Para.7；U4 Para.7、Para.8；U5 Para.2、Para.3。先划主干再翻译。</p>
+      <div class="row" style="justify-content:space-between"><span class="wc" id="e2cCount"></span><button class="btn sm ghost" id="resetE2c">清空本页</button></div>
+    </div>
+    <div id="e2cList"></div>
+  </section>
+
+  <!-- 写作 -->
+  <section class="tab" id="tab-writing">
+    <div class="card">
+      <h2>Part I · 官方 Intercultural Writing 题目（Unit 1–5）</h2>
+      <p class="sub">考试写作由 Unit 2–4 Text A 课后题改编，要求 120–180 词。每题配参考范文（原创，非官方），先自己列提纲再背好句。</p>
+      <div class="note green">通用结构：<b>开头点题 → 主体 2–3 层（观点 + 例子/原因）→ 结尾回扣</b>。跨文化万能态度：keep an open mind / show respect / avoid making assumptions / communication is a two-way street。</div>
+    </div>
+    <div id="writingList"></div>
+    <div class="card">
+      <h2>✍️ 写作草稿本</h2>
+      <p class="sub">限时 30 分钟写一篇 120–180 词作文，自动统计词数并保存在本机。</p>
+      <textarea id="essayPad" rows="10" placeholder="Start writing here..."></textarea>
+      <div class="row" style="justify-content:space-between;margin-top:8px"><span class="wc" id="essayWc">0 words</span><button class="btn sm ghost" id="clearEssay">清空草稿</button></div>
+    </div>
+  </section>
+</div></main>
+<footer>来源：U校园《新未来大学英语 综合教程1》课程页面（题目原文）；参考答案与译文为整理稿，非外研社官方答案。进度仅保存在本机浏览器。</footer>
+<script>
+/* ========== 4 天计划 ========== */
+const PLAN = [
+  {day:1, theme:"词汇日：替换/词形 + 选词填空", tasks:[
+    "「词汇题」U1–U5 共 55 题过一遍：先做 U1–U3，再做 U4–U5 + Episode 2 补充",
+    "「选词填空」五篇官方原题：先标空格词性，再选词，最后对答案",
+    "错题抄成两栏：题干关键词 → 正确形式（注意 -ly、-ed、-ing、复数）",
+    "睡前遮住答案，只看题干口答一遍"
+  ]},
+  {day:2, theme:"翻译日：汉译英 + 英译汉", tasks:[
+    "汉译英：先背 ★ 重点题（U1 TA 2/4、U2 TA 3、U3 TA 4、U4 TA 3、U5 TA 1 等）",
+    "再背各单元 Text A Translation 其余句子 + Unit test 的汉译英补充题",
+    "英译汉：10 个指定段落，每段先划主干，再口头译，卡住看参考译文",
+    "睡前遮住英文，把 ★ 汉译英默写一遍；遮住中文复述 10 段大意"
+  ]},
+  {day:3, theme:"阅读 + 写作日", tasks:[
+    "「Text A」五篇课文：每篇用 3 句话写出主旨 + 段落大意",
+    "「写作」重点看 Unit 2、3、4 三题，各列一个 4 句提纲",
+    "背 U2/U3/U4 三篇参考范文的开头、结尾和 2 个万能句",
+    "限时 30 分钟在草稿本写一篇 120–180 词作文"
+  ]},
+  {day:4, theme:"闭卷重做 + 错题日", tasks:[
+    "上午：闭卷重做「词汇题」错题 + 五篇选词填空",
+    "下午：闭卷默写汉译英 ★ 题 + 口译 10 个英译汉段落",
+    "再写一遍作文，只看题目，不靠范文，检查词数 120–180",
+    "晚上：过一遍五篇 Text A 主旨，确认所有错题都已销账，早睡"
+  ]}
+];
+
+/* ========== 官方词汇题 ========== */
+const VOCAB = [
+  {unit:"Unit 1", src:"Text A · 替换划线词", bank:["accomplishment","ambitious","aptitude","collaborate","handle","intentional","mature","monitor"], items:[
+    {q:`Do you have any easy way to <u>check</u> the progress of your schoolwork?`, ans:["monitor"], show:"monitor", exp:"monitor 作动词 = 检查、监控；monitor the progress of ... 监督……的进度。"},
+    {q:`Do you think you are more <u>like an adult</u> now than when you were in high school?`, ans:["mature"], show:"mature", exp:"mature 形容词 = 成熟的；more mature 更成熟。"},
+    {q:`What do you think your biggest <u>achievement</u> is in your life so far?`, ans:["accomplishment"], show:"accomplishment", exp:"accomplishment = 成就；biggest accomplishment 最大的成就。"},
+    {q:`I am not angry with you, because I know that your mistake was not <u>made on purpose</u>.`, ans:["intentional"], show:"intentional", exp:"intentional = 故意的；was not intentional 不是故意的。"},
+    {q:`What subjects did you show <u>a talent</u> for when you were younger?`, ans:["an aptitude"], show:"an aptitude", exp:"aptitude = 天赋；show an aptitude for ... 在……方面有天赋。注意 a 要改成 an。"},
+    {q:`Do you prefer to work alone on projects, or do you like <u>working closely</u> with other people?`, ans:["collaborating"], show:"collaborating", exp:"collaborate with sb. = 与某人密切合作；like doing sth.，所以用 collaborating。"},
+    {q:`If you failed an exam, do you think you'd be able to <u>deal with</u> the disappointment?`, ans:["handle"], show:"handle", exp:"handle = 处理、应对；be able to 后接动词原形。"},
+    {q:`I think she will definitely do well, because she is so <u>determined to achieve great success</u>.`, ans:["ambitious"], show:"ambitious", exp:"ambitious = 有抱负的、有雄心的；so 后接形容词。"}
+  ]},
+  {unit:"Unit 1", src:"Episode 2 · 替换划线词", bank:["atmosphere","like-minded","networking","kick off","level up"], items:[
+    {q:`The Internet is a great way to find <u>some people who are similar to you in tastes and interests</u> to make friends with.`, ans:["like-minded people"], show:"like-minded people", exp:"like-minded = 志趣相投的。替换后需补出 people：find some like-minded people to make friends with。"},
+    {q:`I am trying to go to as many social events as possible to <u>get to know new people</u>.`, ans:["network"], show:"network（替换后：... to network）", exp:"networking 是名词/动名词；这里 to 后接动词原形 network，表示“拓展人脉、结识新人”。"},
+    {q:`How about <u>beginning</u> the semester with a clubs and societies fair?`, ans:["kicking off"], show:"kicking off", exp:"kick off = 开始（活动）；How about 后接动名词，所以是 kicking off。"},
+    {q:`I would say that I'm pretty good at the piano, but if I want to perform at the end-of-year party, I need to <u>improve</u> my skills.`, ans:["level up"], show:"level up", exp:"level up = 提升、升级；need to 后接动词原形。"},
+    {q:`Think Café has great food and plays cool music, but the thing I like the most about it is the <u>feeling I get from the environment</u>.`, ans:["atmosphere"], show:"atmosphere", exp:"atmosphere = 氛围、气氛。"}
+  ]},
+  {unit:"Unit 2", src:"Text A · 替换划线词", bank:["alienate","anxiety","broaden","defeated","engage","impact","socialize"], items:[
+    {q:`It's a good idea to be friendly and <u>hang out</u> with as many different people as possible when studying abroad, especially locals.`, ans:["socialize"], show:"socialize", exp:"socialize with sb. = 与某人交往、一起玩；hang out with 的同义替换。"},
+    {q:`Important exams can cause <u>high levels of stress</u> in many students, so it's important to arrange time to relax in your schedule.`, ans:["anxiety"], show:"anxiety", exp:"anxiety = 焦虑；cause anxiety in sb. 引起某人的焦虑。"},
+    {q:`Don't ignore the <u>effect</u> of a good rest before an exam.`, ans:["impact"], show:"impact", exp:"impact = 影响；the impact of ... on ...。"},
+    {q:`Good learners remain <u>focused</u> throughout classes, and do not easily get distracted.`, ans:["engaged"], show:"engaged", exp:"engaged = 投入的、专注的；remain engaged 保持专注。"},
+    {q:`The fast development of technology can leave many older people feeling <u>alone or without any support</u> in society.`, ans:["alienated"], show:"alienated", exp:"alienate = 使疏远、使孤立；feeling alienated 感到被疏离。"},
+    {q:`Don't allow yourself to be <u>beaten</u> on the first try; always keep trying, and eventually you will succeed!`, ans:["defeated"], show:"defeated", exp:"defeated = 被击败的；be defeated 被打败。"},
+    {q:`Studying abroad is a great chance to <u>expand</u> your perspectives and learn about the world.`, ans:["broaden"], show:"broaden", exp:"broaden one's perspectives = 开阔视野/拓宽看问题的角度。"}
+  ]},
+  {unit:"Unit 3", src:"Text A · 用所给词的正确形式填空", bank:["acceptable","decent","ideal","incredible","irritated","presence","rarely","sacred","universal"], items:[
+    {q:`I have come up with a solution to the problem, and I hope that it is <span class="blank-mark">____</span> to you.`, ans:["acceptable"], show:"acceptable", exp:"acceptable = 可接受的；be acceptable to sb. 对某人来说可以接受。"},
+    {q:`Though there are many differences in the values of different cultures, there are still many values, like the importance of family and friendship, that are <span class="blank-mark">____</span> shared.`, ans:["universally"], show:"universally", exp:"修饰过去分词 shared 要用副词：universally shared 普遍共有的。"},
+    {q:`I get very <span class="blank-mark">____</span> when I see people drop litter, because I know it harms the environment.`, ans:["irritated"], show:"irritated", exp:"get very irritated = 变得很恼火；irritated 形容人感到恼火。"},
+    {q:`The car accident was very serious; it is <span class="blank-mark">____</span> that she is still alive.`, ans:["incredible"], show:"incredible", exp:"It is incredible that ... 真是难以置信。"},
+    {q:`Our soccer team is much better than the local rivals. When we play them, we <span class="blank-mark">____</span> lose.`, ans:["rarely"], show:"rarely", exp:"rarely = 很少，几乎从不；置于实义动词 lose 前。"},
+    {q:`This place is very <span class="blank-mark">____</span> to people of a particular religion. It's really important to them.`, ans:["sacred"], show:"sacred", exp:"sacred = 神圣的；be sacred to sb. 对某人而言是神圣的。"},
+    {q:`I like this restaurant, because it's not expensive, and the amount of food they give you is quite <span class="blank-mark">____</span>.`, ans:["decent"], show:"decent", exp:"decent = 像样的、相当不错的；quite decent 相当不错。"},
+    {q:`You could use tofu to make this dish, but chicken would be <span class="blank-mark">____</span>, as it is more authentic.`, ans:["ideal"], show:"ideal", exp:"ideal = 理想的；would be ideal 会是最理想的。"},
+    {q:`The boss doesn't need to say or do anything; her mere <span class="blank-mark">____</span> in the office makes her employees work harder.`, ans:["presence"], show:"presence", exp:"presence = 在场、出现；her mere presence 她只要在场。"}
+  ]},
+  {unit:"Unit 4", src:"Text A · 用所给词的正确形式填空", bank:["asset","historical","precious","radical","react","route"], items:[
+    {q:`I was scared that she might not <span class="blank-mark">____</span> well to the bad news I was going to tell her.`, ans:["react"], show:"react", exp:"react well to sth. 对某事反应良好；might not 后接动词原形。"},
+    {q:`Many people believe that time is more <span class="blank-mark">____</span> than money.`, ans:["precious"], show:"precious", exp:"precious = 宝贵的；more precious than ...。"},
+    {q:`While traveling around the country, our <span class="blank-mark">____</span> was varied, to stop us from getting bored of visiting the same type of places again and again.`, ans:["route"], show:"route", exp:"route = 路线；our route was varied 我们的路线多种多样。"},
+    {q:`Many parents believe their children are their most valuable <span class="blank-mark">____</span>.`, ans:["asset"], show:"asset", exp:"asset = 资产、宝贵的人/物；可数名词单数，与 their 对应可用 asset。"},
+    {q:`There is a(n) <span class="blank-mark">____</span> change in the locals' attitudes to the millions of tourists coming each year.`, ans:["radical"], show:"radical", exp:"radical change = 根本性的变化、巨变；a(n) 提示填形容词。"},
+    {q:`These issues have both complex <span class="blank-mark">____</span> background and many practical reasons.`, ans:["historical"], show:"historical", exp:"historical background = 历史背景。"}
+  ]},
+  {unit:"Unit 4", src:"Episode 2 · 替换划线词", bank:["blend","classic","resident","give … a go","light up"], items:[
+    {q:`The movie is considered to be a <u>typical</u> example of romance movies that were very popular in the 1940s.`, ans:["classic"], show:"classic", exp:"classic example = 经典例子、典型例子。"},
+    {q:`I know that some extreme sports look scary, but if you don't <u>have a try</u>, you'll never know how amazing the feeling really is.`, ans:["give it a go"], show:"give it a go", exp:"give it a go = 试一试；don't 后接动词原形，it 指代前面的极限运动。"},
+    {q:`At the end of the festival, the night sky was <u>bright</u> with fireworks and people cheered.`, ans:["lit up"], show:"lit up", exp:"light up = 照亮；was lit up with fireworks 被烟花照亮（light 的过去分词是 lit）。"},
+    {q:`The book is about aliens that try to destroy the Earth, and it <u>brings together</u> the genres of horror and science fiction.`, ans:["blends"], show:"blends", exp:"blend = 融合；主语 it 为第三人称单数，用 blends。blend A and B 把 A 和 B 融合。"},
+    {q:`If you are a <u>citizen</u> of a city, you may need to have a form of identification to prove it.`, ans:["resident"], show:"resident", exp:"resident = 居民；a resident of a city 某城市的居民。"}
+  ]},
+  {unit:"Unit 5", src:"Text A · 替换划线词", bank:["approved","deny","gang","norm","come up with"], items:[
+    {q:`If you show him clear evidence that proves him wrong, he cannot <u>say that it is not true</u>.`, ans:["deny it"], show:"deny it", exp:"deny = 否认；cannot deny it 无法否认这一点。替换后需要保留宾语 it。"},
+    {q:`I remember how the neighborhood kids formed a little <u>group</u>, and we spent all our free time together.`, ans:["gang"], show:"gang", exp:"gang = 一伙人、小团体；a little gang 一个小团伙/小团体。"},
+    {q:`He is always trying to be different to everybody else and go against all the common social <u>rules</u>.`, ans:["norms"], show:"norms", exp:"norm = 规范、准则；social norms 社会规范，通常用复数。"},
+    {q:`He could always <u>think of</u> the best games, so we always put him in charge of family gatherings.`, ans:["come up with"], show:"come up with", exp:"come up with = 想出；could 后接动词原形。"},
+    {q:`Our parents didn't <u>accept</u> some of the things we did, but we knew that they did the same things when they were younger.`, ans:["approve of"], show:"approve of", exp:"approve of sth. = 赞成、认可某事；比 accept 多了“认可”的意味。"}
+  ]},
+  {unit:"Unit 2", src:"Episode 2 · 用所给词的正确形式填空（补充）", bank:["demonstration","mostly","find one's way","pass the time","try out"], items:[
+    {q:`The class is <span class="blank-mark">____</span> about the math and physics of designing safe buildings.`, ans:["mostly"], show:"mostly", exp:"mostly = 主要地、大部分是。"},
+    {q:`If you would like to <span class="blank-mark">____</span> the violin, you can join my class after school tomorrow.`, ans:["try out"], show:"try out", exp:"try out = 试奏、测试；would like to 后接动词原形。"},
+    {q:`I like being given the opportunity to <span class="blank-mark">____</span> that I have learned and understood what they taught me.`, ans:["demonstrate"], show:"demonstrate", exp:"demonstration 是名词，to 后需用动词原形 demonstrate，表示“证明、展示”。"},
+    {q:`The buildings in the college campus all look the same! It is really hard for new students to <span class="blank-mark">____</span> their way.`, ans:["find"], show:"find", exp:"find one's way = 找到路、认得路；to 后接动词原形 find。"},
+    {q:`I don't take music too seriously. I only see it as a fun way to <span class="blank-mark">____</span>.`, ans:["pass the time"], show:"pass the time", exp:"pass the time = 消磨时间、打发时间。"}
+  ]},
+  {unit:"Unit 3", src:"Episode 2 · 改写句子（补充）", kind:"rewrite", items:[
+    {q:`In simple terms, a pizza is just a bread base with tomato sauce and cheese on top. (basically)`, ans:[`Basically, a pizza is just a bread base with tomato sauce and cheese on top.`], exp:"basically = 基本上、简单来说；放句首并用逗号隔开。"},
+    {q:`Make the dough soft by pressing it with your fingers for about 10 minutes. (knead)`, ans:[`Knead the dough with your fingers for about 10 minutes to make it soft.`], exp:"knead = 揉（面团）；用 knead 替换“press ... to make it soft”的动作。"},
+    {q:`Then, pull the dough with your hands to make it longer and wider. (stretch)`, ans:[`Then, stretch the dough with your hands to make it longer and wider.`], exp:"stretch = 拉伸、抻长；pull ... to make it longer and wider 即 stretch。"},
+    {q:`It's important to use tomatoes from San Marzano in Italy, if you want the pizza to taste just like the original pizzas from Naples! (authentic)`, ans:[`It's important to use tomatoes from San Marzano in Italy if you want the pizza to taste authentic!`], exp:"authentic = 正宗的；taste authentic 尝起来正宗。"},
+    {q:`Actually, a lot of Italian restaurants are not really authentic; they just say that they are to attract more customers. (pretend)`, ans:[`Actually, a lot of Italian restaurants pretend to be authentic; they just say that they are to attract more customers.`], exp:"pretend to be ... = 假装是……；用 pretend 改写“are not really authentic; they just say that they are”。"}
+  ]}
+];
+/* ========== 官方选词填空 ========== */
+const CLOZE = [
+  {
+    id:"u1", unit:"Unit 1", title:"Text A · Banked cloze（P25）",
+    passage:`Many people wonder whether there will always be a place in society for traditional universities. As online education platforms become more {{1}}, more and more people are seeking alternative forms of education.
+
+However, for many, the question is not just about cost and convenience, but about what actually works. For them, attending a physical university helps {{2}} their lives. Having a fixed timetable, and knowing where you should go and what is expected of you can be {{3}} important at university age. Although some people may feel that they have always had the ability to be successful, for many others, it would have been a(n) {{4}} to achieve success if they hadn't attended any educational programs in a university.
+
+The university environment gave me the push I needed to be more {{5}}. I was also given many opportunities to {{6}} with others and build up a valuable list of contacts. This has turned out to be very {{7}} for my professional success.
+
+In conclusion, though university is not for everyone, for some of us, the experience is one for which there really is no other alternative.`,
+    bank:["beneficial","critically","collaborate","participate","accessible","perspective","ambitious","directly","structure","struggle"],
+    meaning:{beneficial:"有益的",critically:"极其；批判性地",collaborate:"合作",participate:"参与",accessible:"可获得的；可使用的",perspective:"视角",ambitious:"有抱负的",directly:"直接地",structure:"安排；组织（v.）",struggle:"难事；挣扎"},
+    answers:["accessible","structure","critically","struggle","ambitious","collaborate","beneficial"]
+  },
+  {
+    id:"u2", unit:"Unit 2", title:"Text A · Banked cloze（P55）",
+    passage:`Many people, when they begin living in a new country for the first time, will experience something called "culture shock". This is the feeling of {{1}} you get when you find yourself in a culture very different to your own. Perhaps there are things about the culture that seem {{2}} to you, or maybe there are customs that make you feel inadequate. You may feel it is all too much for you to {{3}}, but all this is a totally normal part of culture shock, and a valuable part of the {{4}} of living abroad.
+
+During this time, you may face {{5}}, but as you come to understand the culture, things will begin to fall into place. You will benefit greatly if you do your best to {{6}} the local culture, and make the effort to socialize with the locals. The culture will then start seeming less and less strange to you. You will {{7}} feel right at home.
+
+Overcoming culture shock is a meaningful experience, and it can give you an important perspective not just on other cultures, but on yourself, too.`,
+    bank:["anxiety","handle","mostly","expectations","weird","explore","adventure","eventually","crowded","challenges"],
+    meaning:{anxiety:"焦虑",handle:"处理；应付",mostly:"主要地",expectations:"期望",weird:"奇怪的",explore:"探索",adventure:"冒险",eventually:"最终",crowded:"拥挤的",challenges:"挑战"},
+    answers:["anxiety","weird","handle","adventure","challenges","explore","eventually"]
+  },
+  {
+    id:"u3", unit:"Unit 3", title:"Text A · Banked cloze（P87）",
+    passage:`One argument many people have more and more these days is whether it is OK to take something from another culture and change it to suit your own tastes.
+
+Many chefs think it is important for their own countries' dishes to be as {{1}} as possible. The use of traditional ingredients is so important to some people that they even find the {{2}} of a foreign ingredient an insult to their cultural {{3}}. You don't want to be standing too close to a pizza-chef from Naples when he finds the wrong cheese on a Neapolitan pizza!
+
+However, this feeling is not entirely {{4}}. There are a lot of chefs who have an appreciation for the way people {{5}} foreign ingredients and techniques with local ones to create new dishes. They believe that chefs should be less traditional and more {{6}}. It's recognized that many cuisines came to where they are now through the creative borrowing and lending of traditions. Pasta, for example, is Italy's traditional cuisine, but is believed to have {{7}} come from China.
+
+Many argue that adapting things from other cultures should be celebrated as something that brings cultures together.`,
+    bank:["universal","authentic","heritage","presence","combine","flexible","originally","decent","basically","stretch"],
+    meaning:{universal:"普遍的；全体的",authentic:"正宗的；地道的",heritage:"遗产",presence:"出现；存在",combine:"结合；融合",flexible:"灵活的",originally:"最初；原来",decent:"像样的；相当不错的",basically:"基本上",stretch:"延伸；拉伸"},
+    answers:["authentic","presence","heritage","universal","combine","flexible","originally"]
+  },
+  {
+    id:"u4", unit:"Unit 4", title:"Text A · Banked cloze（P117）",
+    passage:`Even in this age when there seems to be no place yet undiscovered on the Earth, the desire for {{1}} and adventure is still strong. People get very tired of seeing and experiencing the same things day in, day out, and feel that seeing photographs of an amazing building or {{2}} can't compare with the real thing. This dream of being able to venture out far into the unknown and beyond our home country, city, town or village, can {{3}} and inspire people to keep working through the {{4}} of their everyday lives.
+
+Of course, traveling is more than just about sightseeing, taking guided tours around city centers, and staying in {{5}} hotels. The best type of travel is the type with {{6}} experiences that have to be felt to be understood. Trying a new way of life or experiencing an unfamiliar {{7}} are not the kinds of experiences that can be easily captured in a photograph. For millions of people, these are truly the aspects of world travel that make spending a week in an unfamiliar land worth it after working all year.`,
+    bank:["routines","luxury","assets","react","landscape","exploration","beloved","motivate","atmosphere","intangible"],
+    meaning:{routines:"日常惯例；常规",luxury:"豪华；奢侈",assets:"资产",react:"反应",landscape:"风景；地貌",exploration:"探索",beloved:"心爱的",motivate:"激励；激发",atmosphere:"氛围；气氛",intangible:"无形的"},
+    answers:["exploration","landscape","motivate","routines","luxury","intangible","atmosphere"]
+  },
+  {
+    id:"u5", unit:"Unit 5", title:"Text A · Banked cloze（P149）",
+    passage:`Many young people dream about becoming a movie star. They long for the opportunity to be famous and be admired! But what is it that truly makes an actor?
+
+For some, becoming a real actor is more than just being able to {{1}} to be someone else. It's even more than mastering the art of expressing love in a(n) {{2}} film, or perfecting the skill of getting laughs in a comedy. It's not even enough to make people cry with your performance in a TV {{3}}, or speak in 100 different regional dialects.
+
+No, many believe that one can {{4}} call themselves an actor until they can do all of these things in a theatrical performance. On stage, an actor experiences many very different and strong {{5}}. There's a danger and excitement about live performance that makes even the most experienced actors {{6}}.
+
+However, it is all worth it, because if you can get through the {{7}} and fear, you can connect directly with an audience in real time.
+
+So, if you really want to become a movie star, remember one thing: A true actor must know their way on the stage and in front of a live audience!`,
+    bank:["romantic","tragedy","resolve","moods","pretend","emotions","fearlessly","anxious","stress","barely"],
+    meaning:{romantic:"浪漫的",tragedy:"悲剧",resolve:"决心（n.）；解决",moods:"情绪；心情",pretend:"假装",emotions:"情感；情绪",fearlessly:"无畏地",anxious:"焦虑的；紧张的",stress:"压力",barely:"几乎不；勉强"},
+    answers:["pretend","romantic","tragedy","barely","emotions","anxious","stress"]
+  }
+];
+/* ========== 五篇 Text A 官方原文 ========== */
+const TEXTS = [
+  {unit:"Unit 1", theme:"A new life, a new you", title:"Are universities slowly becoming a thing of the past?", paras:[
+`Around 1900, the French artist Jean-Marc Côté was commissioned to produce a series of images showing what he thought life might be like in the year 2000. One of these images shows a teacher feeding books into a grinder. The grinder then somehow feeds this knowledge directly into students' brains from machines dangling from the ceiling. Now, there are many things that this artist got wrong about the future of education, but there is one aspect that the artist got right: The students are still in a classroom.`,
+`Nowadays, there is a conversation surrounding the emergence of online education and the future of universities. Whether intentional or not, this image can remind us that no matter how advanced our technology becomes, there will likely always be a place in society for the classroom, and universities. This is because a university education goes beyond simply stuffing facts and information into students' heads. In fact, university prepares young people to become fully-functioning members of society.`,
+`When a student attends classes at a physical university, they are given a chance to participate in real-time, face-to-face social learning. Experienced professors can monitor contributions from students and guide them toward more meaningful outcomes. In other words, professors not only structure educational experiences, they also individualize them, applying different teaching methods to suit the needs of different students. This is very difficult to do online, where professors often pre-record lectures and are therefore less able to respond to situations, questions, and comments.`,
+`The second major advantage of the university experience is that it gives students access to a community of peers. Students of the same generation will have similar challenges throughout their lives. Therefore, it is very beneficial that people of the same generation are given opportunities to meet one another. This way, they can form strong friendships as they advance together on a journey to their future selves. Through shared adventures, risks, and accomplishments, they can move from relying on friends to having an appreciation for interdependence. The result is that they will become more mature in handling relationships, which might not be possible with online learning models.`,
+`The social aspect of college life goes hand in hand with a third benefit: personal development. The university environment supports young people at a critical time when they start discovering who they are, and what they are good at. For example, through joining a club, a young woman might find out that she has just the right set of skills and interests to excel at engineering. Likewise, participation in a group presentation might help a young man discover that he has an aptitude for public speaking, which could inform his career choices. These moments of self-discovery are critically important for realizing one's potential as an adult.`,
+`Of course, there are ambitious young people who will succeed without a traditional college experience. There are also examples of successful entrepreneurs who dropped out of university. However, the vast majority of professionals who have contributed to science, technology, education, law, and the arts benefited greatly from attending educational institutions. It is an experience that provides structured growth, community, and, in the end, a sense of pride. For these reasons, it seems clear that while technology can play a vital role in providing information and opportunities to communicate and collaborate, it can only extend the role of physical universities. It will never be able to replace them.`
+  ]},
+  {unit:"Unit 2", theme:"Learning is living", title:"Learning to become local", paras:[
+`It was always my dream to study abroad. Having just completed a two-month English foundation course, I'm now starting my master's degree here in the U.K. I thought it was a great chance for me. I had heard that for personal development, few experiences can have an impact as positive as living in a foreign country and getting to grips with a different educational culture. However, I feel that in some ways I underestimated what I was letting myself in for.`,
+`Shortly after arriving here I realized that even though my English was pretty good, I still had a lot to learn. Living in an English-speaking country you need to learn how to communicate appropriately in many different contexts, whether it's something simple, like ordering food in a restaurant, or something more complex, like communicating respectfully with a professor. The difficulties I found were not just rooted in language, though. Many of my fellow students seemed very cold toward people not in their groups, and I was so anxious about the cultural differences between us that I would often alienate myself. One time, my classmates invited me to lunch, but my anxiety and shyness got the better of me, and I made up an excuse instead.`,
+`I also found cultural differences while engaged in academic study. In my English foundation course, we were expected to think more critically, which I really wasn't used to. I remember being asked at the beginning of the course what I thought my strengths were as a learner. This completely threw me, as it wasn't something I would stop to think about before. When the other students seemed to answer this question with ease, I really began to question myself. Whenever the teachers asked us to share our opinions I would feel inadequate.`,
+`Then, one day, after about a month of mounting stress and uncertainty, I reached my turning point. I was getting on a bus, and asked the driver if he was going to the university campus. He didn't answer, so I asked again, but he had difficulty understanding me. The bus was crowded, and someone shouted, "Hurry up, we've got places to go!" At that point, I panicked, and bolted off the bus. I walked back home, crying and feeling ready to pack up my things and escape on the next flight home.`,
+`Then, as I lay on my bed, thinking about what had happened, feeling defeated, I decided to turn this situation into a positive. The next day, I went back to college, determined, and started to observe the more confident students around me, and emulate their behavior. Away from the campus, I tried to "become local". I made an effort to socialize with my classmates, and started reading more local newspapers and magazines, to get a deeper understanding of British culture.`,
+`It wasn't long before I gained the confidence to speak up and express myself. I found that once my confidence improved, my English seemed to improve at double the speed! I believe that taking more responsibility for my learning also gave me a deeper understanding of what I was learning.`,
+`In just two months, I feel like I've achieved a lot. This experience has not only broadened my mind and made me a stronger and more independent person, but it has taught me a lot about myself, and my own potential. If you are ever lucky enough to have the opportunity to experience life in another culture, please remember to make the most of it, and don't waste it like I almost did!`
+  ]},
+  {unit:"Unit 3", theme:"A matter of taste", title:"Eat together, stay together", paras:[
+`After my mother passed away, the first thing that really felt different was the dinner table. My father and I began eating separately, and some days we rarely saw each other at all. Then, one day, my father walked downstairs. "I think we should start eating together, even if it's just you and me," he said. "Your mother would have wanted that." It wasn't ideal, of course – the meals we made weren't amazing and we missed the presence of Mom – but there was something special about setting aside time to be with my father. Eating together was a small act, and yet it was invariably one of the most meaningful parts of my day.`,
+`Sadly, Americans rarely eat together anymore. In fact, the average American eats one in every five meals in their car; one in four Americans eats at least one fast food meal every single day; and the majority of American families report eating a single meal together less than five days a week. According to one study, children who do not eat dinner with their parents at least twice a week were 40 percent more likely to be overweight compared to those who do. On the contrary, children who eat dinner with their parents five or more days a week have less trouble with drugs and alcohol, eat more healthily, show better academic performance, and report being closer with their parents.`,
+`There are two big reasons why not eating meals together has negative effects on people's life. Firstly, when we eat out – especially at inexpensive fast food places that most children go to when not eating with their family – we tend not to eat very healthy things. According to a recent study, meals eaten outside of the home are almost uniformly less healthy than home-made foods, generally having higher fat, salt, and caloric content.`,
+`The second reason is that eating alone can be alienating. The dinner table can act as a unifier, a place of community. Sharing a meal is an excuse to catch up and talk, one of the few times where people are happy to put aside their work and take time out of their day.`,
+`This is not a universal problem. In many other countries, mealtime is treated as sacred. In France, for instance, while it is acceptable to eat by oneself, one should never rush a meal. A salad muncher on the metro invites irritated glares, and employees are given at least an hour for lunch. In many Mexican cities, townspeople insist on eating together with friends and family in central areas like parks or town squares. In Cambodia, villagers spread out colorful mats and bring food to share with loved ones like a potluck.`,
+`It's incredible what we're willing to make time for if we're motivated. Perhaps we should see eating together not as another appointment on a busy schedule, but rather as an opportunity to de-stress, or catch up with those whom we love. As long as our family members, roommates, or friends are present, even a takeout makes for a decent enough meal.`,
+`One night before I left home to return to school, my father and I went out to our favorite Chinese restaurant. After 60 years of life on this planet and countless dinners here, he still could not effectively hold a pair of chopsticks. "You have to hold this one perfectly still," I said, "while you move this one to pick up your food." He nodded. "I think I've got it," he said. "The chopsticks each have an individual role, but in order not to drop your food, they have to work together. Right?" I smiled. "Exactly."`
+  ]},
+  {unit:"Unit 4", theme:"A journey into the unknown", title:"Taking to the road", paras:[
+`It was a normal evening in February 2014 when I had an idea that changed our family's life forever. My wife Kerry and I were both tired after a long day of teaching. As we talked, we realized we both felt trapped in our routines: working too hard and not spending enough time together as a family. We felt as if we were living and working simply to pay off our mortgage and save for retirement. Suddenly, I had a radical idea that would leave us houseless and jobless, and our two daughters, Amy and Ella, removed from the formal education system.`,
+`That night, I turned to Kerry with the idea: "How about we try getting away from it all for a year? Take a break. Spend more time together. Go on an adventure!" Kerry was a little nervous when I first mentioned it, but she didn't say "no" and, over the following days, the idea grew and developed in our minds and hearts. If nothing else, just making a decision like this – taking control of our own destiny – was empowering and exciting. We felt alive.`,
+`We were excited about the adventure, but nervous about how our daughters Amy and Ella might react. The suggestion shocked them at first, but when they considered the idea further, the excitement in their eyes was the answer Kerry and I had hoped for.`,
+`Our idea was to try living more for the moment and to start out on an educational adventure together. We wanted our adventure to be U.K.-based. Our islands have so much to offer: amazing geography and history everywhere, and beautiful landscapes. And there was no way we were going to give up our old dog, Sally.`,
+`It helped that we already had a caravan that was going to be our home and school on the road. Of course there were still some important issues to consider. Ella got upset about missing her friends. Amy wondered what would happen when she took leave from school. To help deal with these issues, we decided that if at any time someone wasn't enjoying the trip, we would stop and return to normal life.`,
+`Before we knew it, we were on the road with the caravan. We began at Warwick Castle then headed north to Berwick-upon-Tweed and into Scotland. We traveled into corners of England, Wales, Scotland and Northern Ireland. Our route was varied, driven by educational aims (visiting places of historical importance), invitations to speak at festivals about our trip, and regular trips back home to Nottingham so Amy and Ella could reconnect with their friends.`,
+`Instead of following the national curriculum, we developed a more flexible, learner-based model. Learning about science happened naturally: The girls learned about wind turbines and renewable energies at a wind farm, and about physical forces and light at Sir Isaac Newton's house.`,
+`Living so close to each other has its challenges. But on the whole, we've adapted well and accept that there will always be highs and lows. Our very lowest point came when our beloved dog Sally died. But we've learned that adventure builds character and that these experiences are both life-affirming and life-forming. After more than a year on the road, Amy and Ella now see challenges as an important part of life. They now understand the need to persevere when the going gets tough. We had to sell our house to pay for our adventure, but we are investing in our most precious assets, our children, by spending large amounts of quality time with them. We are living – and happy, very happy.`
+  ]},
+  {unit:"Unit 5", theme:"Love is in the air", title:"Love is sociological", paras:[
+`When I was a kid, my parents had a book that I used to flip through called Love Is Walking Hand in Hand. The book was written by Peanuts illustrator Charles Schulz, and each page had a picture of Charlie Brown, Snoopy, Lucy, and the gang explaining what love is: Love is hating to say goodbye; love is walking in the rain together; love is the whole world. Although it's been quite a few years since I looked at this little book, I'm pretty sure there is no page that said "Love is sociological".`,
+`To say that love is sociological may sound strange. Most of us think of love as something that we feel naturally. It's a spiritual connection that brings forth an array of reactions such as butterflies in our stomachs, sweaty palms, weak knees, or just warmth and happiness. What could possibly be sociological about these physiological responses and heartfelt emotions?`,
+`When I ask others to consider if love is sociological, I pose a series of questions to get them thinking more critically about the social foundations of love. Here is a sample of the types of questions I pose:`,
+`Who do we love? Although many of us like to believe in the popular idea that love is blind, in reality, love is often quite prejudiced. As many sociological studies have detailed, most people do not find themselves falling deeply and madly in love with just anyone; instead, most of us end up in love with someone who looks, thinks, and acts like ourselves.`,
+`How do we love? Most of us know how to properly display the love we have for someone else: We give them things such as chocolate, a bunch of flowers, or a greeting card; we say certain words and phrases to them such as "I can't live without you" or "We were meant for each other". But are all displays of love natural? Is it just instinctual that we give someone a heart-shaped box full of chocolates, or a bouquet of roses? Or is it more likely that we have learned that these acts are the culturally-approved ways to demonstrate love for someone?`,
+`It seems hard to deny that the way we come to express love is a product of our socialization. If you doubt the social foundations of how we learn to love, just talk to your grandparents, or your friends from other cultures, and you will quickly find out that there are many different norms, practices, and behaviors that people have developed to demonstrate love.`,
+`When do we love? This question is highly dependent on the social context. Think back to when you were a teenager. How often did you express your love for your parents or your siblings (with words, a kiss, or a hug) when you were in the company of your friends? As young people grow more concerned about how they present themselves, many of them learn how uncool it is to display or express familial love in front of their peer group. This taboo is especially strong for boys who fear being seen as less masculine or as "momma's boys".`,
+`These are just some of the questions that I pose to uncover the social foundations of love. These questions, and the answers you come up with, will help you realize that while love is a many-splendored thing, it is also highly sociological.`
+  ]}
+];
+/* ========== Part V 英译汉：10 个指定段落 ========== */
+const E2C = [
+  {unit:"Unit 1", src:"Text A · Para. 4（P21）",
+   en:`The second major advantage of the university experience is that it gives students access to a community of peers. Students of the same generation will have similar challenges throughout their lives. Therefore, it is very beneficial that people of the same generation are given opportunities to meet one another. This way, they can form strong friendships as they advance together on a journey to their future selves. Through shared adventures, risks, and accomplishments, they can move from relying on friends to having an appreciation for interdependence. The result is that they will become more mature in handling relationships, which might not be possible with online learning models.`,
+   zh:`大学经历的第二个主要优势在于，它让学生能够融入一个同龄人群体。同一代人一生中会面临相似的挑战。因此，同代人有机会彼此相识是非常有益的。这样，他们就能在共同迈向未来自我的过程中建立深厚的友谊。通过共同的冒险、风险和成就，他们可以从依赖朋友转变为懂得欣赏相互依存。其结果是，他们在处理人际关系时会变得更加成熟，而这在网络学习模式中或许无法实现。`,
+   tip:`access to a community of peers 融入同龄人群体；interdependence 相互依存；mature in handling relationships 在处理人际关系上更成熟。`},
+  {unit:"Unit 2", src:"Text A · Para. 2（P50）",
+   en:`Shortly after arriving here I realized that even though my English was pretty good, I still had a lot to learn. Living in an English-speaking country you need to learn how to communicate appropriately in many different contexts, whether it's something simple, like ordering food in a restaurant, or something more complex, like communicating respectfully with a professor. The difficulties I found were not just rooted in language, though. Many of my fellow students seemed very cold toward people not in their groups, and I was so anxious about the cultural differences between us that I would often alienate myself. One time, my classmates invited me to lunch, but my anxiety and shyness got the better of me, and I made up an excuse instead.`,
+   zh:`到这里后不久，我就意识到，尽管我的英语相当不错，我仍有很多东西要学。在一个说英语的国家生活，你需要学会在许多不同情境下恰当地沟通，无论是像在餐厅点餐这样简单的事，还是像恭敬地与教授交流这样复杂的事。不过，我遇到的困难并不仅仅源于语言。我的许多同学似乎对不属于自己圈子的人非常冷淡，而我对我们之间的文化差异如此焦虑，以至于常常把自己隔绝开来。有一次，同学们邀请我去吃午饭，但我的焦虑和害羞占了上风，我编了个借口没有去。`,
+   tip:`be rooted in 源于；alienate oneself 使自己疏远/孤立；get the better of sb. 占上风、战胜某人；make up an excuse 编借口。`},
+  {unit:"Unit 2", src:"Text A · Para. 6（P51）",
+   en:`It wasn't long before I gained the confidence to speak up and express myself. I found that once my confidence improved, my English seemed to improve at double the speed! I believe that taking more responsibility for my learning also gave me a deeper understanding of what I was learning.`,
+   zh:`没过多久，我就有了开口表达自己的自信。我发现，一旦我的自信提高了，我的英语似乎也以双倍的速度进步！我相信，对自己的学习承担更多责任，也让我对自己所学的东西有了更深的理解。`,
+   tip:`It wasn't long before ... 没过多久就……；speak up 大胆说出来；at double the speed 以双倍速度；take responsibility for 对……负责。`},
+  {unit:"Unit 3", src:"Text A · Para. 1（P82）",
+   en:`After my mother passed away, the first thing that really felt different was the dinner table. My father and I began eating separately, and some days we rarely saw each other at all. Then, one day, my father walked downstairs. "I think we should start eating together, even if it's just you and me," he said. "Your mother would have wanted that." It wasn't ideal, of course – the meals we made weren't amazing and we missed the presence of Mom – but there was something special about setting aside time to be with my father. Eating together was a small act, and yet it was invariably one of the most meaningful parts of my day.`,
+   zh:`母亲去世后，第一件真正让我感到不同的是餐桌。父亲和我开始分开吃饭，有些天我们几乎根本见不到彼此。后来有一天，父亲走下楼来。“我想我们应该开始一起吃饭，哪怕只有你和我，”他说，“你妈妈会希望这样的。”当然，那并不理想——我们做的饭菜算不上美味，而且我们想念母亲在场——但特意留出时间和父亲在一起，有一种特别的意义。一起吃饭是一个小小的举动，却始终是我一天中最有意义的时光之一。`,
+   tip:`pass away 去世；presence 在场；set aside time 留出时间；invariably 总是、始终。`},
+  {unit:"Unit 3", src:"Text A · Para. 4（P83）",
+   en:`The second reason is that eating alone can be alienating. The dinner table can act as a unifier, a place of community. Sharing a meal is an excuse to catch up and talk, one of the few times where people are happy to put aside their work and take time out of their day.`,
+   zh:`第二个原因是，独自吃饭会让人产生疏离感。餐桌可以成为凝聚人心的地方，一个营造归属感的地方。一起吃饭是一个叙旧聊天的借口，也是人们乐意放下工作、从忙碌的一天中抽出时间的少数时刻之一。`,
+   tip:`alienating 使人疏远的；unifier 凝聚者/凝聚物；catch up 叙旧；put aside 放下；take time out of one's day 从一天中抽时间。`},
+  {unit:"Unit 3", src:"Text A · Para. 7（P83）",
+   en:`One night before I left home to return to school, my father and I went out to our favorite Chinese restaurant. After 60 years of life on this planet and countless dinners here, he still could not effectively hold a pair of chopsticks. "You have to hold this one perfectly still," I said, "while you move this one to pick up your food." He nodded. "I think I've got it," he said. "The chopsticks each have an individual role, but in order not to drop your food, they have to work together. Right?" I smiled. "Exactly."`,
+   zh:`离家返校前的某个晚上，父亲和我去了我们最喜欢的中餐馆。在这个星球上生活了60年，在这里吃过无数顿饭之后，他仍然不能熟练地使用筷子。“你得把这一根完全稳住，”我说，“然后移动这一根来夹起食物。”他点点头。“我想我会了，”他说，“筷子每一根都有自己的作用，但为了不掉食物，它们必须协同合作。对吧？”我笑了。“完全正确。”`,
+   tip:`hold ... still 把……稳住不动；pick up 夹起；individual role 各自的作用；work together 协同配合。`},
+  {unit:"Unit 4", src:"Text A · Para. 7（P113）",
+   en:`Instead of following the national curriculum, we developed a more flexible, learner-based model. Learning about science happened naturally: The girls learned about wind turbines and renewable energies at a wind farm, and about physical forces and light at Sir Isaac Newton's house.`,
+   zh:`我们没有遵循国家课程，而是开发了一种更灵活、以学习者为基础的模式。学习科学自然而然地发生：女孩们在风力发电场了解了风力涡轮机和可再生能源，又在艾萨克·牛顿爵士的故居了解了物理力和光。`,
+   tip:`instead of 而不是；national curriculum 国家课程；learner-based 以学习者为基础的；wind turbine 风力涡轮机；renewable energy 可再生能源。`},
+  {unit:"Unit 4", src:"Text A · Para. 8（P113）",
+   en:`Living so close to each other has its challenges. But on the whole, we've adapted well and accept that there will always be highs and lows. Our very lowest point came when our beloved dog Sally died. But we've learned that adventure builds character and that these experiences are both life-affirming and life-forming. After more than a year on the road, Amy and Ella now see challenges as an important part of life. They now understand the need to persevere when the going gets tough. We had to sell our house to pay for our adventure, but we are investing in our most precious assets, our children, by spending large amounts of quality time with them. We are living – and happy, very happy.`,
+   zh:`彼此住得这么近自有其挑战。但总的来说，我们适应得很好，也接受了生活中总会有高潮和低谷。我们最低落的时候，是我们心爱的狗萨莉去世的时候。但我们学会了，冒险能塑造品格，这些经历既能振奋生命，也能塑造生命。在路上走了一年多之后，艾米和埃拉现在把挑战看作生活中重要的一部分。她们现在明白了，在处境艰难时需要坚持不懈。我们不得不卖掉房子来支付这次冒险的费用，但我们是在通过花大量高质量的时间陪伴孩子，投资于我们最宝贵的资产。我们过着自己选择的生活——而且很幸福，非常幸福。`,
+   tip:`on the whole 总的来说；highs and lows 高潮与低谷；build character 塑造品格；when the going gets tough 当处境艰难时；persevere 坚持不懈。`},
+  {unit:"Unit 5", src:"Text A · Para. 2（P144）",
+   en:`To say that love is sociological may sound strange. Most of us think of love as something that we feel naturally. It's a spiritual connection that brings forth an array of reactions such as butterflies in our stomachs, sweaty palms, weak knees, or just warmth and happiness. What could possibly be sociological about these physiological responses and heartfelt emotions?`,
+   zh:`说爱是社会学的，听起来可能很奇怪。我们大多数人都把爱看作一种自然产生的情感。它是一种精神上的联结，会引发一连串反应，比如心里像小鹿乱撞、手心出汗、双膝发软，或者只是温暖和幸福。这些生理反应和发自内心的情感，怎么可能与社会学有关呢？`,
+   tip:`sociological 社会学的；bring forth 引发、产生；an array of 一连串；butterflies in one's stomach 心里紧张/小鹿乱撞；physiological responses 生理反应。`},
+  {unit:"Unit 5", src:"Text A · Para. 3（P144）",
+   en:`When I ask others to consider if love is sociological, I pose a series of questions to get them thinking more critically about the social foundations of love. Here is a sample of the types of questions I pose:`,
+   zh:`当我请别人思考爱是否具有社会学性质时，我会提出一系列问题，让他们更批判性地思考爱的社会基础。以下是我提出的几类问题的示例：`,
+   tip:`pose a question 提出问题；a series of 一系列；think critically about 批判性地思考；social foundations 社会基础。`}
+];
+
+/* ========== Part VI 汉译英：官方原题 ========== */
+const C2E = [
+  // Unit 1 Text A
+  {unit:"Unit 1", src:"Text A Translation · 1", zh:`我们班的同学各有所长，有的擅长书法（calligraphy），有的擅长绘画，我们应该互相学习。（excel）`, ref:`Students in our class each have their own strengths: some excel at calligraphy and others at painting, so we should learn from one another.`, tip:`excel at/in 擅长；each have their own strengths 各有所长。`},
+  {unit:"Unit 1", src:"Text A Translation · 2 ★", star:true, zh:`自从几所新大学创立以后，这座城市就兴起了一种新的青年文化。（emergence）`, ref:`Since several new universities were established, there has been an emergence of a new youth culture in the city.`, tip:`Since + 一般过去时，主句用现在完成时；the emergence of ……的出现/兴起。`},
+  {unit:"Unit 1", src:"Text A Translation · 3", zh:`教育部委托开展的这项调查表明，培养跨文化能力是全球大学教育的目标之一。（commission）`, ref:`The survey commissioned by the Ministry of Education shows that cultivating intercultural competence is one of the goals of university education worldwide.`, tip:`commissioned by 由……委托；cultivate intercultural competence 培养跨文化能力；one of the goals 目标之一。`},
+  {unit:"Unit 1", src:"Text A Translation · 4 ★", star:true, zh:`中国的发展离不开世界。同样，世界的发展也离不开中国。（likewise）`, ref:`China's development cannot be achieved without the rest of the world. Likewise, the world's development also needs China.`, tip:`cannot be achieved without 离不开；Likewise 同样地，置于句首并用逗号隔开。`},
+  // Unit 1 Episode 2
+  {unit:"Unit 1", src:"Episode 2 Translation · 1", zh:`我一直对物理学感兴趣，上大学后终于有机会可以在这个领域深入探索一番了。（explore）`, ref:`I have always been interested in physics, and after entering university, I finally have the chance to explore this field in depth.`, tip:`have always been interested in 一直对……感兴趣；explore ... in depth 深入探索。`},
+  {unit:"Unit 1", src:"Episode 2 Translation · 2", zh:`我和舍友来自不同的地方，但我们相处愉快，宿舍有着家一般的氛围。（atmosphere）`, ref:`My roommates and I come from different places, but we get along well, and our dormitory has a homely atmosphere.`, tip:`get along well 相处融洽；a homely atmosphere 家一般的氛围。`},
+  {unit:"Unit 1", src:"Episode 2 Translation · 3", zh:`我们大学有各种数据库（database）和学习资源，学生凭借学生卡即可使用。（accessible）`, ref:`Our university has a variety of databases and learning resources, which are accessible to students with their student cards.`, tip:`a variety of 各种各样的；be accessible to sb. 可供某人使用。`},
+  {unit:"Unit 1", src:"Episode 2 Translation · 4", zh:`中国的很多大学鼓励学生作为志愿者（volunteer）积极参与环境保护活动。（participate in）`, ref:`Many universities in China encourage students to actively participate in environmental protection activities as volunteers.`, tip:`encourage sb. to do sth. 鼓励某人做某事；participate in 参与。`},
+  // Unit 1 Unit test
+  {unit:"Unit 1", src:"Unit test Translation · 3（补充）", zh:`在大学，学生们不仅获得了与专业相关的书本知识，还获得了有助于他们就业的各种技能。（not only … but also …）`, ref:`At university, students not only acquire book knowledge related to their major, but also gain various skills that help them find employment.`, tip:`not only ... but also ... 不仅……而且……；book knowledge related to one's major 与专业相关的书本知识。`},
+  {unit:"Unit 1", src:"Unit test Translation · 4（补充）", zh:`大学图书馆是个安静学习的好地方，提供了很多可供我们借阅的藏书。（provide）`, ref:`The university library is a good place for quiet study and provides many books for us to borrow.`, tip:`provide sth. for sb. 为某人提供某物；books for us to borrow 可供我们借阅的书。`},
+  // Unit 2 Text A
+  {unit:"Unit 2", src:"Text A Translation · 1", zh:`有些人认为网络教学创设的课堂环境让教师和学生相互疏离了。（alienate）`, ref:`Some people believe that the classroom environment created by online teaching alienates teachers and students from each other.`, tip:`alienate A from B 使 A 与 B 疏远；created by online teaching 网络教学创设的。`},
+  {unit:"Unit 2", src:"Text A Translation · 2", zh:`她对传播中华文化充满兴趣，已在南非的一所孔子学院从事了多年的中文教学。（engage in）`, ref:`She is very interested in spreading Chinese culture and has been engaged in teaching Chinese at a Confucius Institute in South Africa for many years.`, tip:`be engaged in doing sth. 从事……；for many years 与现在完成时连用。`},
+  {unit:"Unit 2", src:"Text A Translation · 3 ★", star:true, zh:`外国人也许会觉得学说中文并不那么难，但他们往往低估中文阅读和写作的学习难度。（underestimate）`, ref:`Foreigners may find it not so difficult to learn to speak Chinese, but they often underestimate the difficulty of learning to read and write it.`, tip:`find it + adj. + to do sth. 形式宾语；underestimate 低估。`},
+  {unit:"Unit 2", src:"Text A Translation · 4", zh:`我们应充分利用大学时光提升自己，为将来的职业发展打下基础。（make the most of）`, ref:`We should make the most of our time at university to improve ourselves and lay a foundation for our future career development.`, tip:`make the most of 充分利用；lay a foundation for 为……打下基础。`},
+  // Unit 2 Unit test
+  {unit:"Unit 2", src:"Unit test Translation · 3（补充）", zh:`据官方发布的数据显示，越来越多的中国留学生选择毕业后回国。（according to …）`, ref:`According to officially released data, an increasing number of Chinese students studying abroad choose to return to China after graduation.`, tip:`According to ... 据……；an increasing number of 越来越多的；students studying abroad 留学生。`},
+  {unit:"Unit 2", src:"Unit test Translation · 4（补充）", zh:`许多在线学习平台在疫情期间为全球学生免费提供课程。（provide … to …）`, ref:`Many online learning platforms provided free courses to students around the world during the pandemic.`, tip:`provide sth. to sb. 向某人提供某物；during the pandemic 疫情期间。`},
+  // Unit 3 Text A
+  {unit:"Unit 3", src:"Text A Translation · 1", zh:`现代生活节奏很快，除了周末，人们常常难以挤出时间和家人一起共进晚餐。（rarely; make time for）`, ref:`The pace of modern life is fast; except at weekends, people rarely make time for dinner with their families.`, tip:`the pace of modern life 现代生活节奏；make time for 挤出时间做……。`},
+  {unit:"Unit 3", src:"Text A Translation · 2", zh:`在中国的许多地方，人们不用花太多钱就能吃到一顿相当不错的饭。（decent）`, ref:`In many places in China, people can enjoy a decent meal without spending much money.`, tip:`a decent meal 一顿相当不错的饭；without spending much money 不用花太多钱。`},
+  {unit:"Unit 3", src:"Text A Translation · 3", zh:`那位厨师坚持选用高标准的食材，因为食材是高质量美食的重要因素。（insist on）`, ref:`That chef insists on using high-standard ingredients, because ingredients are an important factor in high-quality cuisine.`, tip:`insist on doing sth. 坚持做某事；high-standard ingredients 高标准的食材。`},
+  {unit:"Unit 3", src:"Text A Translation · 4", zh:`在广州，要是赶时间的话，你可以吃既美味又快捷的当地小吃，例如虾饺（shrimp dumpling）。（on a … schedule）`, ref:`In Guangzhou, if you are on a tight schedule, you can eat delicious and quick local snacks, such as shrimp dumplings.`, tip:`on a tight schedule 日程紧张、赶时间；local snacks 当地小吃。`},
+  // Unit 3 Unit test
+  {unit:"Unit 3", src:"Unit test Translation · 3（补充）", zh:`唐人街的中国餐馆在春节期间挤满了来自世界各地的游客。（be crowded with …）`, ref:`Chinese restaurants in Chinatown are crowded with tourists from all over the world during the Spring Festival.`, tip:`be crowded with 挤满；from all over the world 来自世界各地。`},
+  {unit:"Unit 3", src:"Unit test Translation · 4（补充）", zh:`中国食物向来以色、香、味俱全而闻名。（be famous for …）`, ref:`Chinese food has always been famous for its appealing color, aroma and taste.`, tip:`be famous for 以……闻名；色、香、味 color, aroma and taste。`},
+  // Unit 4 Text A
+  {unit:"Unit 4", src:"Text A Translation · 1", zh:`一成不变的生活会让人觉得枯燥，因此我们需要偶尔旅行，给生活带来更多乐趣。（routine）`, ref:`An unchanging routine can make people feel bored, so we need to travel occasionally to bring more fun to our lives.`, tip:`unchanging routine 一成不变的生活；occasionally 偶尔。`},
+  {unit:"Unit 4", src:"Text A Translation · 2", zh:`旅行带给我们的最宝贵的东西是什么？大老远背回来的礼物，朋友圈晒的照片，还是和心爱的人共度的时光？（precious; beloved）`, ref:`What is the most precious thing that travel brings us? The gifts carried back from far away, the photos shared on WeChat Moments, or the time spent with our beloved ones?`, tip:`precious 宝贵的；beloved ones 心爱的人；carried back from far away 大老远背回来的。`},
+  {unit:"Unit 4", src:"Text A Translation · 3 ★", star:true, zh:`徐霞客被视为中国徒步行（backpacking）的鼻祖，他在400年前走过的几条路线现在仍在使用。（route）`, ref:`Xu Xiake is regarded as the founder of backpacking in China, and several routes he traveled 400 years ago are still in use today.`, tip:`be regarded as 被视为；the founder of ……的鼻祖；routes ... are still in use 仍在使用。`},
+  {unit:"Unit 4", src:"Text A Translation · 4", zh:`作为六朝古都，南京拥有大量的历史古迹，一直深受中外游客的喜爱。（historical）`, ref:`As an ancient capital of six dynasties, Nanjing has many historical sites and has long been popular with Chinese and foreign tourists.`, tip:`historical sites 历史古迹；be popular with 深受……喜爱。`},
+  {unit:"Unit 4", src:"Text A Translation · 5", zh:`生命是一场旅行，期间可能会遇到各种困难。你需要坚持不懈，持续前行。（persevere）`, ref:`Life is a journey in which you may encounter all kinds of difficulties. You need to persevere and keep moving forward.`, tip:`in which 引导定语从句；persevere 坚持不懈；keep moving forward 持续前行。`},
+  // Unit 4 Episode 2
+  {unit:"Unit 4", src:"Episode 2 Translation · 1", zh:`曹雪芹纪念馆（Cao Xueqin Memorial Hall）掩藏在香山（Fragrant Hills）脚下一个简朴而宁静的院子里。（hide away; modest）`, ref:`The Cao Xueqin Memorial Hall is hidden away in a modest and peaceful courtyard at the foot of the Fragrant Hills.`, tip:`be hidden away 掩藏在；at the foot of 在……脚下；modest 简朴的。`},
+  {unit:"Unit 4", src:"Episode 2 Translation · 2", zh:`在青海湖边环顾四周，你会发现湖面、草原和蓝天完美地融为一体。（blend）`, ref:`Looking around by Qinghai Lake, you will find that the lake, the grasslands and the blue sky blend perfectly into one.`, tip:`blend into one 融为一体；looking around 环顾四周。`},
+  {unit:"Unit 4", src:"Episode 2 Translation · 3", zh:`中国有许多经典的旅游线路，融观光旅游和文化体验于一体。（classic）`, ref:`China has many classic travel routes that combine sightseeing with cultural experiences.`, tip:`classic travel routes 经典旅游线路；combine A with B 把 A 与 B 结合。`},
+  {unit:"Unit 4", src:"Episode 2 Translation · 4", zh:`随着人们生活水平的提高和消费习惯的改变，过去十年间中国出国旅游的人数显著增加。（impressive）`, ref:`With the improvement of living standards and changes in consumption habits, the number of Chinese people traveling abroad has increased impressively over the past decade.`, tip:`with 伴随状语；the number of ……的人数；increase impressively 显著增加。`},
+  // Unit 4 Unit test
+  {unit:"Unit 4", src:"Unit test Translation · 3（补充）", zh:`有了旅行的机会，大学生才有机会真正自己解决问题。（With … , figure out）`, ref:`With the opportunity to travel, college students can truly have the chance to figure out problems on their own.`, tip:`with 表条件；figure out 解决、弄明白；on one's own 独自。`},
+  {unit:"Unit 4", src:"Unit test Translation · 4（补充）", zh:`旅行为学生提供了开阔眼界的机会和体验一种新的文化的能力。（provide … with …）`, ref:`Travel provides students with the opportunity to broaden their horizons and the ability to experience a new culture.`, tip:`provide sb. with sth. 为某人提供某物；broaden one's horizons 开阔眼界。`},
+  // Unit 5 Text A
+  {unit:"Unit 5", src:"Text A Translation · 1 ★", star:true, zh:`爱既是精神的也是物质的，既是个体的也是社会的。（spiritual）`, ref:`Love is both spiritual and material, both individual and social.`, tip:`both ... and ... 既……又……；spiritual 精神的；material 物质的。`},
+  {unit:"Unit 5", src:"Text A Translation · 2", zh:`两千多年前，墨子提出了“兼爱”（universal love）的思想，即人不应有偏见，爱别人应该像爱自己一样。（prejudiced）`, ref:`More than 2,000 years ago, Mozi put forward the idea of "universal love", meaning that people should not be prejudiced and should love others as they love themselves.`, tip:`put forward 提出；be prejudiced 有偏见的；as they love themselves 像爱自己一样。`},
+  {unit:"Unit 5", src:"Text A Translation · 3", zh:`不同文化中，人们表达爱的方式有何不同？这个话题引起了热烈讨论。（bring forth）`, ref:`How do people express love differently across cultures? This topic has brought forth heated discussion.`, tip:`bring forth 引起、产生；heated discussion 热烈讨论。`},
+  {unit:"Unit 5", src:"Text A Translation · 4", zh:`表达对家人的爱其实很简单，比如一个拥抱、一条语音信息或者生日时的一个惊喜。（hug）`, ref:`Expressing love for family is actually very simple, such as a hug, a voice message, or a surprise on their birthday.`, tip:`a voice message 语音信息；a surprise 一个惊喜。`},
+  // Unit 5 Unit test
+  {unit:"Unit 5", src:"Unit test Translation · 3（补充）", zh:`友谊应该基于相互尊重和欣赏而不是利益。（rather than）`, ref:`Friendship should be based on mutual respect and appreciation rather than self-interest.`, tip:`be based on 基于；mutual respect 相互尊重；rather than 而不是。`},
+  {unit:"Unit 5", src:"Unit test Translation · 4（补充）", zh:`用无条件的爱抚养孩子可以帮助孩子建立安全感和自信，也会让亲子关系更加紧密。（unconditional love, help）`, ref:`Raising children with unconditional love can help them build a sense of security and self-confidence, and it can also bring parents and children closer.`, tip:`raise children 抚养孩子；a sense of security 安全感；bring ... closer 使……更亲密。`}
+];
+/* ========== 官方 Intercultural Writing 题目 + 原创参考范文 ========== */
+const WRITING = [
+  {unit:"Unit 1", title:"The future of education in China", priority:"补充",
+   prompt:`Look at the picture and write a short essay about the future of education in China. You should:
+   <ul class="clean"><li>describe the illustration;</li><li>interpret its message;</li><li>share your ideas about the future of education in China.</li></ul>
+   <p class="sub" style="margin-top:6px">Illustration: From a French image series "In the Year 2000" by Jean-Marc Côté and other artists, c. 1900 — a teacher feeding books into a grinder that sends knowledge into students' brains.</p>`,
+   sample:`The picture, from a French image series imagining the year 2000, shows a teacher feeding books into a machine that sends knowledge directly into students' brains. It suggests a future in which technology might replace traditional classrooms. In my view, this is a warning as well as a prediction. Technology will certainly change education in China: online courses, AI tutors and virtual laboratories will make good resources available to more students, especially in rural areas. However, machines cannot replace teachers, because education is not only about passing on facts. It is also about inspiring curiosity, shaping character and teaching students how to work with others. Therefore, the future of Chinese education should combine the power of technology with the warmth of human teaching. Schools will become more open and personalized, but the classroom will not disappear.`},
+  {unit:"Unit 2", title:"Learning to become local", priority:"重点：Unit 2–4 写作范围",
+   prompt:`In the text, the author talks about how she dealt with challenges in her life and study in a British university. As a freshman, you may have also found your own ways to become "local" and adapt to university life. Write a narrative essay describing your experience of "learning to become local".`,
+   sample:`When I first arrived at university, I felt like a stranger. I spoke little in class, ate alone, and spent most evenings in my dorm. During the first group project, my teammates encouraged me to share my ideas. Although I was nervous, I finally spoke up, and they listened. After that, I joined the English corner and began to have lunch with my roommates. I also learned to ask teachers questions after class. Little by little, I found my way around campus and made my first real friends. By the end of the term, I no longer felt like a visitor. I had become part of the university. This experience taught me that becoming local does not mean losing myself; it means opening my heart and taking an active part in my new life.`},
+  {unit:"Unit 3", title:"Chinese people's attitude toward eating together", priority:"重点：Unit 2–4 写作范围",
+   prompt:`The text mentions that "In many other countries, mealtime is treated as sacred" and gives examples of France, Mexico, and Cambodia. Do you think this is true in China? Is it rare or common for families to eat together in China? How does Chinese society value family meals? Write a short essay explaining Chinese people's attitude toward eating together.`,
+   sample:`In China, eating together is far more than a way to fill the stomach. For many families, dinner is the time when members put down their phones and talk about their day. Although busy work and school schedules make it harder to eat together on weekdays, most people still try to gather around the table at weekends and during festivals such as the Spring Festival and the Mid-Autumn Festival. Shared dishes also reflect the Chinese value of harmony: everyone takes food from the same plates, which creates a sense of closeness and trust. In addition, inviting guests to a family meal is a common way to show warmth and respect. Therefore, I believe Chinese people generally treat mealtime as sacred. A family meal may be simple, but it keeps relationships strong and passes on our traditions.`},
+  {unit:"Unit 4", title:"Read ten thousand books, and travel ten thousand miles", priority:"重点：Unit 2–4 写作范围",
+   prompt:`The British family in the text decided to go traveling and educate their children during the journey. In China, people often say, "Read ten thousand books, and travel ten thousand miles". Write a short essay describing one of your own travel experiences and explaining what you learned from the experience.`,
+   sample:`Last summer, I traveled to Xi'an with my parents. We visited the ancient City Wall, the Terracotta Warriors and the bustling Muslim Quarter. What impressed me most was not a famous monument, but a small shop where an old craftsman made clay figures by hand. He patiently showed us every step and told us how the craft had been passed down in his family. Watching him, I realized that history is not only in textbooks; it lives in ordinary people's hands. The trip also taught me to be more patient and open-minded. When our train was delayed, we missed one plan, but we used the extra time to walk around a local market and taste food we had never seen. I learned that travel is not about collecting photos. It is about seeing the world with curiosity and learning from it.`},
+  {unit:"Unit 5", title:"How I would like to express love", priority:"补充",
+   prompt:`In the text, the author says that there are different culturally-approved ways to express love. In China, people express their love to parents, teachers, friends, etc. in various ways. Write a short essay reflecting on how you would like to express love. You may consider the following aspects:
+   <ul class="clean"><li>For whom would you like to express your love?</li><li>How would you like to express love?</li><li>How are you affected by culturally-approved ways to express love?</li></ul>`,
+   sample:`I would like to express my love to my parents, because they have supported me quietly for many years. In China, people often express love through actions rather than words. My parents rarely say "I love you," but my mother cooks my favorite dishes whenever I return home, and my father checks the weather of my city every morning. Following this culturally approved way, I used to show my love by doing housework and buying small gifts. However, after entering university, I began to add words to my actions. Now I call my parents once a week and tell them directly that I miss them. I also send my mother a voice message on her birthday. I think the best way to express love is to respect our traditions while being brave enough to say how we feel.`}
+];
+/* ========== 状态与工具 ========== */
+const KEY = "oty-official-v1";
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { store = {}; }
+store.v = store.v || {};
+store.plan = store.plan || {};
+store.cloze = store.cloze || {};
+store.c2e = store.c2e || {};
+store.e2c = store.e2c || {};
+if (typeof store.essay !== "string") store.essay = "";
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){} }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function norm(s){ return String(s).toLowerCase().replace(/[’]/g,"'").replace(/[.,!?;:，。！？；：]/g,"").replace(/\s+/g," ").trim(); }
+function countWords(t){ return (String(t).trim().match(/[A-Za-z0-9'’\-]+/g) || []).length; }
+
+/* ========== Tabs ========== */
+const TABS = [["overview","总览"],["plan","4 天计划"],["vocab","词汇题"],["cloze","选词填空"],["textA","Text A 原文"],["trans","翻译"],["writing","写作"]];
+const nav = document.getElementById("tabs");
+TABS.forEach(([id,label],i)=>{
+  const b = document.createElement("button");
+  b.textContent = label; b.dataset.tab = id; if(i===0) b.classList.add("on");
+  b.onclick = ()=>{
+    document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on", x===b));
+    document.querySelectorAll("section.tab").forEach(x=>x.classList.toggle("on", x.id==="tab-"+id));
+    window.scrollTo({top:0, behavior:"instant"});
+  };
+  nav.appendChild(b);
+});
+
+/* ========== 4 天计划 ========== */
+const PLAN_TOTAL = PLAN.reduce((n,d)=>n+d.tasks.length,0);
+function renderPlan(){
+  const box = document.getElementById("planList"); box.innerHTML = "";
+  PLAN.forEach(d=>{
+    const done = d.tasks.filter((_,i)=>store.plan[d.day+"-"+i]).length;
+    const card = document.createElement("div");
+    card.className = "card"; card.style.padding = "16px 18px";
+    card.innerHTML = `<div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:15.5px">Day ${d.day} · ${esc(d.theme)}</h3><span class="tag ${done===d.tasks.length?'green':'gray'}">${done} / ${d.tasks.length}</span></div>`;
+    d.tasks.forEach((t,i)=>{
+      const lab = document.createElement("label");
+      lab.className = "check" + (store.plan[d.day+"-"+i] ? " done" : "");
+      lab.innerHTML = `<input type="checkbox" ${store.plan[d.day+"-"+i] ? "checked" : ""}><span class="main">${esc(t)}</span>`;
+      lab.querySelector("input").onchange = (e)=>{ store.plan[d.day+"-"+i] = e.target.checked; save(); renderPlan(); updateOverall(); };
+      card.appendChild(lab);
+    });
+    box.appendChild(card);
+  });
+  const done = PLAN.reduce((n,d)=>n+d.tasks.filter((_,i)=>store.plan[d.day+"-"+i]).length,0);
+  document.getElementById("planCount").textContent = `已完成 ${done} / ${PLAN_TOTAL} 项`;
+  document.getElementById("planBar").style.width = (done / PLAN_TOTAL * 100) + "%";
+}
+document.getElementById("resetPlan").onclick = ()=>{ if(confirm("重置 4 天计划勾选？")){ store.plan = {}; save(); renderPlan(); updateOverall(); } };
+
+/* ========== 词汇题 ========== */
+const VOCAB_TOTAL = VOCAB.reduce((n,g)=>n+g.items.length,0);
+let vIndex = 0;
+function renderVocab(){
+  const box = document.getElementById("vocabList"); box.innerHTML = "";
+  vIndex = 0;
+  VOCAB.forEach((g,gi)=>{
+    const card = document.createElement("div"); card.className = "card";
+    let head = `<div class="unit-head"><span class="tag">${esc(g.unit)}</span><span class="tag gray">${esc(g.src)}</span><span class="tag amber">${g.items.length} 题</span></div>`;
+    if (g.bank) head += `<div class="bank">${g.bank.map(w=>`<span>${esc(w)}</span>`).join("")}</div>`;
+    card.innerHTML = head;
+    g.items.forEach((it,ii)=>{
+      vIndex++;
+      const qid = gi + "-" + ii;
+      const st = store.v[qid] || {};
+      const isRewrite = g.kind === "rewrite";
+      const div = document.createElement("div"); div.className = "q";
+      div.innerHTML = `<p class="stem"><b>${vIndex}.</b> ${it.q}</p>`;
+      if (isRewrite) {
+        const ta = document.createElement("textarea"); ta.rows = 2; ta.placeholder = "在这里改写句子..."; ta.value = st.txt || "";
+        div.appendChild(ta);
+        const row = document.createElement("div"); row.className = "row"; row.style.marginTop = "6px";
+        const showBtn = document.createElement("button"); showBtn.className = "btn sm"; showBtn.type = "button"; showBtn.textContent = "显示参考答案";
+        const lab = document.createElement("label"); lab.className = "selfcheck";
+        lab.innerHTML = `<input type="checkbox" ${st.ok ? "checked" : ""}> 已对照并掌握`;
+        row.appendChild(showBtn); row.appendChild(lab); div.appendChild(row);
+        const ref = document.createElement("div"); ref.className = "ref" + (st.shown ? " show" : "");
+        ref.innerHTML = `<b>参考答案：</b>${esc(it.ans[0])}<small>${esc(it.exp || "")}</small>`;
+        div.appendChild(ref);
+        ta.oninput = ()=>{ st.txt = ta.value; store.v[qid] = st; save(); };
+        showBtn.onclick = ()=>{ st.txt = ta.value; st.shown = !st.shown; store.v[qid] = st; save(); ref.classList.toggle("show", st.shown); };
+        lab.querySelector("input").onchange = (e)=>{ st.txt = ta.value; st.ok = e.target.checked; store.v[qid] = st; save(); updateVocabScore(); updateOverall(); };
+      } else {
+        const row = document.createElement("div"); row.className = "ansline";
+        const input = document.createElement("input"); input.className = "fill"; input.type = "text"; input.placeholder = "输入答案"; input.value = st.txt || "";
+        if (st.shown) input.classList.add(st.ok ? "ok" : "bad");
+        const checkBtn = document.createElement("button"); checkBtn.className = "btn sm primary"; checkBtn.type = "button"; checkBtn.textContent = "检查";
+        const showBtn = document.createElement("button"); showBtn.className = "btn sm"; showBtn.type = "button"; showBtn.textContent = "显示答案";
+        const fb = document.createElement("span"); fb.className = "fb";
+        if (st.shown) { fb.classList.add(st.ok ? "ok" : "bad"); fb.textContent = st.ok ? "✅ 正确" : "❌ 再想想"; }
+        row.appendChild(input); row.appendChild(checkBtn); row.appendChild(showBtn); row.appendChild(fb);
+        div.appendChild(row);
+        const ref = document.createElement("div"); ref.className = "ref" + (st.shown ? " show" : "");
+        ref.innerHTML = `<b>参考答案：</b>${esc(it.show)}<small>${esc(it.exp || "")}</small>`;
+        div.appendChild(ref);
+        input.oninput = ()=>{ st.txt = input.value; store.v[qid] = st; save(); };
+        const doCheck = ()=>{
+          const val = input.value;
+          const ok = it.ans.some(a=>norm(a) === norm(val));
+          st.txt = val; st.ok = ok; st.shown = true; store.v[qid] = st; save();
+          renderVocab(); updateOverall();
+        };
+        checkBtn.onclick = doCheck;
+        input.onkeydown = (e)=>{ if (e.key === "Enter") doCheck(); };
+        showBtn.onclick = ()=>{ st.txt = input.value; st.shown = true; store.v[qid] = st; save(); renderVocab(); updateOverall(); };
+      }
+      card.appendChild(div);
+    });
+    box.appendChild(card);
+  });
+  updateVocabScore();
+}
+function updateVocabScore(){
+  let ok = 0, done = 0;
+  VOCAB.forEach((g,gi)=>g.items.forEach((it,ii)=>{
+    const st = store.v[gi+"-"+ii];
+    if (st && st.shown) done++;
+    if (st && st.ok) ok++;
+  }));
+  document.getElementById("vocabScore").textContent = `已掌握 ${ok} / ${VOCAB_TOTAL} · 已作答/查看 ${done} / ${VOCAB_TOTAL}`;
+}
+document.getElementById("resetVocab").onclick = ()=>{ if(confirm("清空词汇题的所有作答记录？")){ store.v = {}; save(); renderVocab(); updateOverall(); } };
+
+/* ========== 选词填空 ========== */
+function renderCloze(){
+  const box = document.getElementById("clozeList"); box.innerHTML = "";
+  CLOZE.forEach(p=>{
+    const state = store.cloze[p.id] || {sel:{}, graded:false};
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<div class="unit-head"><span class="tag">${esc(p.unit)}</span><span class="tag gray">${esc(p.title)}</span></div><div class="wordbank bank"></div><div class="passage" style="margin-top:10px"></div><div class="row" style="margin-top:12px"><button class="btn primary" type="button">提交批改</button><button class="btn sm ghost" type="button">重做</button><span class="score"></span></div><div class="ref" style="margin-top:10px"></div>`;
+    const bank = card.querySelector(".wordbank");
+    const used = Object.values(state.sel).filter(Boolean);
+    p.bank.forEach(w=>{
+      const s = document.createElement("span"); s.textContent = w;
+      if (used.includes(w)) s.classList.add("used");
+      bank.appendChild(s);
+    });
+    const pass = card.querySelector(".passage");
+    const parts = p.passage.split(/\{\{(\d+)\}\}/);
+    parts.forEach(part=>{
+      if (/^\d+$/.test(part)) {
+        const n = parseInt(part,10), idx = n - 1;
+        const sel = document.createElement("select"); sel.className = "blank"; sel.dataset.blank = idx;
+        sel.appendChild(new Option("— 选择 —", ""));
+        p.bank.forEach(w=>sel.appendChild(new Option(w, w)));
+        sel.value = state.sel[idx] || "";
+        if (state.graded) { sel.disabled = true; sel.classList.add(sel.value === p.answers[idx] ? "ok" : "bad"); }
+        sel.onchange = ()=>{ state.sel[idx] = sel.value; store.cloze[p.id] = state; save(); renderCloze(); };
+        pass.appendChild(sel);
+      } else if (part) {
+        const nodes = part.split(/\n\n+/);
+        nodes.forEach((txt, k)=>{
+          if (k > 0) pass.appendChild(document.createElement("br"));
+          pass.appendChild(document.createTextNode(txt));
+        });
+      }
+    });
+    const btns = card.querySelectorAll(".row button");
+    const gradeBtn = btns[0], resetBtn = btns[1];
+    const score = card.querySelector(".score");
+    const ref = card.querySelector(".ref");
+    if (state.graded) {
+      const right = p.answers.filter((a,i)=>state.sel[i] === a).length;
+      score.textContent = `得分 ${right} / ${p.answers.length}`;
+      ref.classList.add("show");
+      let html = `<b>参考答案：</b>` + p.answers.map((a,i)=>`(${i+1}) ${esc(a)}`).join("　");
+      html += `<small><b>词库释义：</b>` + p.bank.map(w=>esc(w)+" "+(p.meaning[w]||"")).join("；") + `</small>`;
+      html += `<small><b>逐题：</b>` + p.answers.map((a,i)=>{
+        const ok = state.sel[i] === a;
+        return `(${i+1}) ` + (ok ? "✅" : `❌ 你选 ${esc(state.sel[i] || "未填")}，应为 ${esc(a)}（${esc(p.meaning[a]||"")}）`);
+      }).join("<br>") + `</small>`;
+      ref.innerHTML = html;
+    }
+    gradeBtn.onclick = ()=>{
+      const missing = p.answers.map((_,i)=>i).filter(i=>!state.sel[i]);
+      if (missing.length && !confirm(`还有 ${missing.length} 个空没填（第 ${missing.map(i=>i+1).join("、")} 空），仍要提交批改吗？`)) return;
+      state.graded = true; store.cloze[p.id] = state; save(); renderCloze(); updateOverall();
+    };
+    resetBtn.onclick = ()=>{ delete store.cloze[p.id]; save(); renderCloze(); updateOverall(); };
+    box.appendChild(card);
+  });
+}
+
+/* ========== Text A 原文 ========== */
+function renderTexts(){
+  const box = document.getElementById("textList"); box.innerHTML = "";
+  TEXTS.forEach((t,ti)=>{
+    const d = document.createElement("details");
+    if (ti === 0) d.open = true;
+    d.innerHTML = `<summary><span class="tag" style="margin-right:6px">${esc(t.unit)}</span>${esc(t.title)} <span class="tag gray" style="margin-left:6px">${esc(t.theme)}</span></summary>` +
+      t.paras.map((p,i)=>`<div class="passage" style="margin-bottom:8px"><p><span class="pn">${i+1}</span>${esc(p)}</p></div>`).join("");
+    box.appendChild(d);
+  });
+}
+
+/* ========== 翻译：汉译英 ========== */
+const C2E_TOTAL = C2E.length;
+function renderC2E(){
+  const box = document.getElementById("c2eList"); box.innerHTML = "";
+  C2E.forEach((it,i)=>{
+    const qid = "c" + i;
+    const st = store.c2e[qid] || {};
+    const div = document.createElement("div"); div.className = "trans-item";
+    div.innerHTML = `<div class="src"><span class="meta">${esc(it.unit)} · ${esc(it.src)} ${it.star ? '<span class="tag red">★ 重点</span>' : ''}</span>${esc(it.zh)}</div><textarea rows="2" placeholder="写下你的英文译文..."></textarea><div class="row" style="margin-top:8px"><button class="btn sm" type="button">显示参考译文</button><label class="selfcheck"><input type="checkbox" ${st.ok ? "checked" : ""}> 已掌握（能独立写对）</label></div><div class="ref ${st.shown ? 'show' : ''}"><b>参考译文：</b>${esc(it.ref)}<small>要点：${esc(it.tip || "")}</small></div>`;
+    const ta = div.querySelector("textarea"); ta.value = st.txt || "";
+    ta.oninput = ()=>{ st.txt = ta.value; store.c2e[qid] = st; save(); };
+    const btn = div.querySelector("button"), ref = div.querySelector(".ref"), cb = div.querySelector(".selfcheck input");
+    btn.onclick = ()=>{ st.txt = ta.value; st.shown = !st.shown; store.c2e[qid] = st; save(); ref.classList.toggle("show", st.shown); };
+    cb.onchange = (e)=>{ st.txt = ta.value; st.ok = e.target.checked; store.c2e[qid] = st; save(); updateC2eCount(); updateOverall(); };
+    box.appendChild(div);
+  });
+  updateC2eCount();
+}
+function updateC2eCount(){
+  const ok = C2E.filter((_,i)=>store.c2e["c"+i] && store.c2e["c"+i].ok).length;
+  document.getElementById("c2eCount").textContent = `已掌握 ${ok} / ${C2E_TOTAL} 句`;
+}
+document.getElementById("resetC2e").onclick = ()=>{ if(confirm("清空汉译英的译文和掌握标记？")){ store.c2e = {}; save(); renderC2E(); updateOverall(); } };
+
+/* ========== 翻译：英译汉 ========== */
+const E2C_TOTAL = E2C.length;
+function renderE2C(){
+  const box = document.getElementById("e2cList"); box.innerHTML = "";
+  E2C.forEach((it,i)=>{
+    const qid = "e" + i;
+    const st = store.e2c[qid] || {};
+    const div = document.createElement("div"); div.className = "trans-item";
+    div.innerHTML = `<div class="src"><span class="meta">${esc(it.unit)} · ${esc(it.src)}</span>${esc(it.en)}</div><textarea rows="3" placeholder="写下你的中文译文..."></textarea><div class="row" style="margin-top:8px"><button class="btn sm" type="button">显示参考译文</button><label class="selfcheck"><input type="checkbox" ${st.ok ? "checked" : ""}> 已掌握</label></div><div class="ref ${st.shown ? 'show' : ''}"><b>参考译文：</b>${esc(it.zh)}<small>要点：${esc(it.tip || "")}</small></div>`;
+    const ta = div.querySelector("textarea"); ta.value = st.txt || "";
+    ta.oninput = ()=>{ st.txt = ta.value; store.e2c[qid] = st; save(); };
+    const btn = div.querySelector("button"), ref = div.querySelector(".ref"), cb = div.querySelector(".selfcheck input");
+    btn.onclick = ()=>{ st.txt = ta.value; st.shown = !st.shown; store.e2c[qid] = st; save(); ref.classList.toggle("show", st.shown); };
+    cb.onchange = (e)=>{ st.txt = ta.value; st.ok = e.target.checked; store.e2c[qid] = st; save(); updateE2cCount(); updateOverall(); };
+    box.appendChild(div);
+  });
+  updateE2cCount();
+}
+function updateE2cCount(){
+  const ok = E2C.filter((_,i)=>store.e2c["e"+i] && store.e2c["e"+i].ok).length;
+  document.getElementById("e2cCount").textContent = `已掌握 ${ok} / ${E2C_TOTAL} 段`;
+}
+document.getElementById("resetE2c").onclick = ()=>{ if(confirm("清空英译汉的译文和掌握标记？")){ store.e2c = {}; save(); renderE2C(); updateOverall(); } };
+
+/* ========== 写作 ========== */
+function renderWriting(){
+  const box = document.getElementById("writingList"); box.innerHTML = "";
+  WRITING.forEach(w=>{
+    const card = document.createElement("div"); card.className = "card";
+    const words = countWords(w.sample);
+    card.innerHTML = `<div class="unit-head"><span class="tag">${esc(w.unit)}</span><span class="tag ${w.unit==="Unit 2"||w.unit==="Unit 3"||w.unit==="Unit 4"?"red":"gray"}">${esc(w.priority)}</span></div><h2 style="margin-top:8px">${esc(w.title)}</h2><div class="note blue" style="margin:10px 0">${w.prompt}</div><details><summary>参考范文（原创，非官方，约 ${words} 词）</summary><p style="margin:0 0 8px">${esc(w.sample)}</p><div class="row"><span class="tag gray">开头点题</span><span class="tag gray">主体：观点 + 例子</span><span class="tag gray">结尾回扣</span></div></details>`;
+    box.appendChild(card);
+  });
+}
+
+/* ========== 总进度 ========== */
+function updateOverall(){
+  const planDone = PLAN.reduce((n,d)=>n+d.tasks.filter((_,i)=>store.plan[d.day+"-"+i]).length,0);
+  const vDone = VOCAB.reduce((n,g,gi)=>n+g.items.filter((_,ii)=>{const s=store.v[gi+"-"+ii];return s&&s.ok;}).length,0);
+  const cDone = C2E.filter((_,i)=>store.c2e["c"+i]&&store.c2e["c"+i].ok).length;
+  const eDone = E2C.filter((_,i)=>store.e2c["e"+i]&&store.e2c["e"+i].ok).length;
+  const total = PLAN_TOTAL + VOCAB_TOTAL + C2E_TOTAL + E2C_TOTAL;
+  const done = planDone + vDone + cDone + eDone;
+  document.getElementById("overallBar").style.width = (total ? done/total*100 : 0) + "%";
+  document.getElementById("overallTxt").textContent = `总进度 ${done} / ${total}`;
+}
+
+/* ========== 草稿本 ========== */
+const pad = document.getElementById("essayPad");
+pad.value = store.essay || "";
+function updateWc(){
+  const n = countWords(pad.value);
+  const el = document.getElementById("essayWc");
+  el.textContent = n + " words" + (n === 0 ? "（目标 120–180 词）" : n < 120 ? `（还差 ${120-n} 词到 120）` : n > 180 ? `（超出 ${n-180} 词，建议精简）` : "（✅ 在 120–180 词范围内）");
+  el.className = "wc" + (n >= 120 && n <= 180 ? " ok" : n > 180 ? " over" : "");
+}
+pad.oninput = ()=>{ store.essay = pad.value; save(); updateWc(); };
+document.getElementById("clearEssay").onclick = ()=>{ if(confirm("清空写作草稿？")){ pad.value = ""; store.essay = ""; save(); updateWc(); } };
+
+/* ========== 启动 ========== */
+renderPlan();
+renderVocab();
+renderCloze();
+renderTexts();
+renderC2E();
+renderE2C();
+renderWriting();
+updateWc();
+updateOverall();
+
+</script>
+</body>
+</html>

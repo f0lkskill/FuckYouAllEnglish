@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTY 期末冲刺台 · 官方原题库（Unit 1–5）</title>
+<style>
+  :root{
+    --bg:#f5f6fb; --card:#fff; --ink:#1e2333; --muted:#6b7280; --line:#e6e8f0;
+    --accent:#4f46e5; --accent-soft:#eef0ff; --green:#15803d; --green-soft:#e9f9ef;
+    --red:#dc2626; --red-soft:#fdecec; --amber:#b45309; --amber-soft:#fff5e0;
+    --radius:16px; --shadow:0 1px 2px rgba(20,25,60,.05), 0 8px 24px rgba(20,25,60,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;line-height:1.7;font-size:15.5px}
+  header{background:linear-gradient(135deg,#312e81,#4f46e5 55%,#6366f1);color:#fff;padding:26px 20px 22px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+  header h1{margin:0;font-size:24px;letter-spacing:.3px}
+  header p{margin:6px 0 0;opacity:.88;font-size:14px}
+  .overall{display:flex;align-items:center;gap:14px;margin-top:16px}
+  .overall .bar{flex:1;height:9px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+  .overall .bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .25s}
+  .overall small{white-space:nowrap;opacity:.92}
+  nav{position:sticky;top:0;z-index:20;background:rgba(245,246,251,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:8px 14px;border-radius:99px;cursor:pointer;white-space:nowrap}
+  nav button:hover{color:var(--ink);background:#fff}
+  nav button.on{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.28)}
+  main{padding:22px 0 70px}
+  section.tab{display:none}
+  section.tab.on{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px}
+  .card h2{margin:0 0 4px;font-size:18px}
+  .card h3{margin:16px 0 8px;font-size:15.5px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+  .grid{display:grid;gap:14px}
+  @media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#fafbff;color:#4b5563;font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .tag{display:inline-block;font-size:12px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+  .tag.green{background:var(--green-soft);color:var(--green)}
+  .tag.amber{background:var(--amber-soft);color:var(--amber)}
+  .tag.red{background:var(--red-soft);color:var(--red)}
+  .tag.gray{background:#eef0f4;color:#4b5563}
+  .note{background:var(--amber-soft);border:1px solid #fde3b0;color:#7c4a08;border-radius:12px;padding:11px 14px;font-size:13.5px}
+  .note.blue{background:var(--accent-soft);border-color:#d9dcff;color:#3730a3}
+  .note.green{background:var(--green-soft);border-color:#c4efd3;color:#14532d}
+  .note b{font-weight:700}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:7px 13px;border-radius:10px;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:#c7cbe0;background:#fafbff}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#4338ca}
+  .btn.sm{padding:5px 10px;font-size:13px;border-radius:8px}
+  .btn.ghost{background:transparent}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .score{font-weight:700;color:var(--accent)}
+  .check{display:flex;gap:11px;align-items:flex-start;padding:8px 10px;border-radius:10px;cursor:pointer}
+  .check:hover{background:#fafbff}
+  .check input{margin-top:5px;width:17px;height:17px;accent-color:var(--accent);flex:0 0 auto;cursor:pointer}
+  .check.done .main{color:var(--muted);text-decoration:line-through}
+  .pbar{height:6px;background:#eef0f6;border-radius:99px;overflow:hidden;margin:4px 0 10px}
+  .pbar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+  .q{padding:13px 0;border-bottom:1px dashed var(--line)}
+  .q:last-child{border-bottom:0}
+  .q .stem{margin:0 0 8px}
+  .q .stem u{text-decoration-color:#818cf8;text-decoration-thickness:2px;text-underline-offset:3px;font-weight:600}
+  .bank{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 4px}
+  .bank span{background:#fafbff;border:1px solid var(--line);border-radius:8px;padding:2px 10px;font-size:13.5px;font-weight:600}
+  .bank span.used{opacity:.35}
+  .ansline{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+  input.fill{font:inherit;font-size:14.5px;border:1px solid #cfd3e4;border-radius:9px;padding:6px 10px;min-width:190px;background:#fff;color:var(--ink)}
+  input.fill:focus,textarea:focus{outline:2px solid #c7d2fe;border-color:#818cf8}
+  input.fill.ok,select.blank.ok{border-color:#22c55e;background:var(--green-soft);color:var(--green);font-weight:600}
+  input.fill.bad,select.blank.bad{border-color:#ef4444;background:var(--red-soft);color:var(--red)}
+  .fb{font-size:13.5px;font-weight:700}
+  .fb.ok{color:var(--green)} .fb.bad{color:var(--red)}
+  .ref{display:none;margin-top:9px;background:var(--green-soft);border-radius:10px;padding:10px 12px;font-size:14px;color:#14532d}
+  .ref.show{display:block}
+  .ref small{display:block;color:#166534;opacity:.85;margin-top:4px}
+  .passage{background:#fafbff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:15px}
+  .passage p{margin:0 0 10px}
+  .passage p:last-child{margin-bottom:0}
+  .passage .pn{font-weight:700;color:var(--accent);margin-right:6px}
+  select.blank{font:inherit;font-size:14px;border:1px solid #c7cbe0;border-radius:8px;padding:3px 6px;background:#fff;color:var(--ink);max-width:100%}
+  .trans-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:#fff}
+  .trans-item .src{font-weight:600;margin-bottom:8px}
+  .trans-item .src .meta{font-weight:500;color:var(--muted);font-size:12.5px;display:block;margin-bottom:2px}
+  textarea{width:100%;font:inherit;font-size:14.5px;border:1px solid #cfd3e4;border-radius:10px;padding:9px 12px;resize:vertical;background:#fff;color:var(--ink);line-height:1.6}
+  .selfcheck{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}
+  .selfcheck input{accent-color:var(--green);width:16px;height:16px}
+  details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;background:#fff}
+  details summary{cursor:pointer;font-weight:700}
+  details[open] summary{margin-bottom:8px}
+  .wc{font-size:13px;color:var(--muted)}
+  .wc.ok{color:var(--green);font-weight:700}
+  .wc.over{color:var(--red);font-weight:700}
+  ul.clean{margin:6px 0 0;padding-left:20px}
+  ul.clean li{margin-bottom:5px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:10px 16px 30px}
+  .unit-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  @media(max-width:560px){.card{padding:16px 14px}header h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>📘 OTY 期末冲刺台 · 官方原题库</h1>
+    <p>新未来大学英语 · 综合教程 1（读写）Unit 1–5 · 题目原文来自你已登录的 U校园课程</p>
+    <div class="overall">
+      <div class="bar"><i id="overallBar"></i></div>
+      <small id="overallTxt">总进度 0 / 0</small>
+    </div>
+  </div>
+</header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main><div class="wrap">
+
+  <!-- 总览 -->
+  <section class="tab on" id="tab-overview">
+    <div class="card" style="border-color:#c4efd3;background:#f6fff9">
+      <h2>✅ 来源说明：这次是官方原题，不是仿真题</h2>
+      <ul class="clean" style="margin-top:8px">
+        <li><b>题目原文：官方。</b>下面的 Unit 1–5 Text A 课文、替换/选词填空、Translation、Intercultural Writing，均来自你登录后的 <b>U校园《新未来大学英语 综合教程1》</b>（2022 年 7 月版）课程页面，逐题抓取。</li>
+        <li><b>答案：参考答案。</b>U校园题目页不直接显示答案，词汇、选词填空和译文由我作答/整理，<b>不是外研社官方答案</b>；其中 Unit 1 选词填空已与公开的 Unit 1 课后答案交叉核对一致。考试请以老师给的标准为准。</li>
+        <li><b>页码对应：</b>经验帖的 P17/P41/P55… 与 U校园目录顺序可能差一两页；本页把 <b>Text A Translation 和 Unit test Translation 全部收录</b>，避免漏题。标注 ★ 的是经验帖点名的重点题（按题号对应）。</li>
+        <li><b>没有收进听力</b>（按你的要求）；Text B 和课外阅读未展开，复习优先级低于 Text A、翻译、写作。</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>考情地图（按经验帖，具体以老师通知为准）</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>题型</th><th>约分值</th><th>形式</th><th>本页对应板块</th></tr></thead>
+        <tbody>
+          <tr><td><b>Part I 写作</b></td><td>20</td><td>120–180 词，Text A 课后 Intercultural Writing 改编</td><td>「写作」：Unit 2–4 题目 + 参考范文（另收 U1/U5）</td></tr>
+          <tr><td><b>Part II 语言基础</b></td><td>20</td><td>替换划线词 / 用所给词正确形式填空</td><td>「词汇题」：U1–U5 官方原题全收</td></tr>
+          <tr><td><b>Part III 选词填空 + 匹配</b></td><td>40</td><td>选词填空 7 空（词库 10 词）；课外段落匹配 10 句</td><td>「选词填空」：U1–U5 五篇官方原题</td></tr>
+          <tr><td><b>Part IV 仔细阅读</b></td><td>20</td><td>1 篇课内 Text A + 1 篇课外</td><td>「Text A」：五篇官方课文原文</td></tr>
+          <tr><td><b>Part V 英译汉</b></td><td>10</td><td>Text A 指定段落</td><td>「翻译」Section B：10 个指定段落 + 参考译文</td></tr>
+          <tr><td><b>Part VI 汉译英</b></td><td>10</td><td>课后 Translation 原题</td><td>「翻译」Section A：Text A / Unit test 全部汉译英</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="note" style="margin-top:12px">⚠️ 经验帖各项相加约 120 分，可能含听力或分值有出入；<b>优先背「4 天计划」里标出的高频项</b>，不要平均用力。</div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card"><h3 style="margin-top:0">🥇 第一优先：汉译英</h3><p style="margin:0">课后 Translation 原题最可能原样考。先背 ★ 题，再背各单元 Text A 的 4–5 句；Unit test 的汉译英作为补充。</p></div>
+      <div class="card"><h3 style="margin-top:0">🥈 第二优先：词汇 + 选词</h3><p style="margin:0">替换划线词 / 正确形式填空共 55 题，选词填空 5 篇。把题干和答案一起记，注意词形变化。</p></div>
+      <div class="card"><h3 style="margin-top:0">🥉 第三优先：Text A + 写作</h3><p style="margin:0">五篇 Text A 读熟，10 个指定段落会口头翻译；Unit 2–4 写作题各背一个框架 + 一篇范文。</p></div>
+    </div>
+  </section>
+
+  <!-- 计划 -->
+  <section class="tab" id="tab-plan">
+    <div class="card">
+      <h2>4 天冲刺计划（只围绕官方原题）</h2>
+      <p class="sub">只剩 4 天：Day 1 词汇 + 选词 → Day 2 汉译英 + 英译汉 → Day 3 Text A + 写作 → Day 4 闭卷重做 + 错题。勾选自动保存在本机。</p>
+      <div class="row" style="justify-content:space-between"><span class="wc" id="planCount"></span><button class="btn sm ghost" id="resetPlan">重置计划</button></div>
+      <div class="pbar" style="margin-top:8px"><i id="planBar"></i></div>
+    </div>
+    <div class="grid g2" id="planList"></div>
+  </section>
+
+  <!-- 词汇题 -->
+  <section class="tab" id="tab-vocab">
+    <div class="card">
+      <h2>Part II · 官方词汇原题（Unit 1–5，共 55 题）</h2>
+      <p class="sub">包含「替换划线词」「用所给词的正确形式填空」「改写句子」。输入答案后点「检查」，或直接点「显示答案」背。词形、时态、冠词都要写对。</p>
+      <div class="row" style="justify-content:space-between"><span class="score" id="vocabScore">已掌握 0 / 0</span><button class="btn sm ghost" id="resetVocab">清空本页作答</button></div>
+    </div>
+    <div id="vocabList"></div>
+  </section>
+
+  <!-- 选词填空 -->
+  <section class="tab" id="tab-cloze">
+    <div class="card">
+      <h2>Part III A · 官方选词填空（Unit 1–5，五篇）</h2>
+      <p class="sub">每篇词库 10 词、正文 7 空，每词最多用一次；需要时要把词变成正确形式（如 universal → universally）。选完点「提交批改」看答案与解析。</p>
+    </div>
+    <div id="clozeList"></div>
+  </section>
+
+  <!-- Text A -->
+  <section class="tab" id="tab-textA">
+    <div class="card">
+      <h2>Part IV · 五篇 Text A 官方原文</h2>
+      <p class="sub">点开每篇读：先抓主旨和段落大意，再回看「翻译」里的 10 个指定段落。考试阅读题通常从课文细节、主旨、词义、推断出题。</p>
+    </div>
+    <div id="textList"></div>
+  </section>
+
+  <!-- 翻译 -->
+  <section class="tab" id="tab-trans">
+    <div class="card">
+      <h2>Part VI · 官方汉译英原题（含 Unit test 补充）</h2>
+      <p class="sub">★ 是经验帖点名题。先自己写，再点「显示参考译文」对照；参考译文非官方，意思对、关键词用上即可。</p>
+      <div class="row" style="justify-content:space-between"><span class="wc" id="c2eCount"></span><button class="btn sm ghost" id="resetC2e">清空本页</button></div>
+    </div>
+    <div id="c2eList"></div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Part V · 英译汉：10 个指定段落</h2>
+      <p class="sub">按经验帖：U1 Para.4；U2 Para.2、Para.6；U3 Para.1、Para.4、Para.7；U4 Para.7、Para.8；U5 Para.2、Para.3。先划主干再翻译。</p>
+      <div class="row" style="justify-content:space-between"><span class="wc" id="e2cCount"></span><button class="btn sm ghost" id="resetE2c">清空本页</button></div>
+    </div>
+    <div id="e2cList"></div>
+  </section>
+
+  <!-- 写作 -->
+  <section class="tab" id="tab-writing">
+    <div class="card">
+      <h2>Part I · 官方 Intercultural Writing 题目（Unit 1–5）</h2>
+      <p class="sub">考试写作由 Unit 2–4 Text A 课后题改编，要求 120–180 词。每题配参考范文（原创，非官方），先自己列提纲再背好句。</p>
+      <div class="note green">通用结构：<b>开头点题 → 主体 2–3 层（观点 + 例子/原因）→ 结尾回扣</b>。跨文化万能态度：keep an open mind / show respect / avoid making assumptions / communication is a two-way street。</div>
+    </div>
+    <div id="writingList"></div>
+    <div class="card">
+      <h2>✍️ 写作草稿本</h2>
+      <p class="sub">限时 30 分钟写一篇 120–180 词作文，自动统计词数并保存在本机。</p>
+      <textarea id="essayPad" rows="10" placeholder="Start writing here..."></textarea>
+      <div class="row" style="justify-content:space-between;margin-top:8px"><span class="wc" id="essayWc">0 words</span><button class="btn sm ghost" id="clearEssay">清空草稿</button></div>
+    </div>
+  </section>
+</div></main>
+<footer>来源：U校园《新未来大学英语 综合教程1》课程页面（题目原文）；参考答案与译文为整理稿，非外研社官方答案。进度仅保存在本机浏览器。</footer>
+<script>
